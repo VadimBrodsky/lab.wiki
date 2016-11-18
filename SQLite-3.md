@@ -1,8 +1,4 @@
-tags: [[SQL]] [[SQLite3]]
-
-# SQLite 3
-
-## Virtual table to see the databse structure.
+## Virtual table to see the database structure.
 
 ```sql
 SELECT * FROM SQLITE_MASTER;

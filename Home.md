@@ -1,1 +1,1 @@
-Welcome to the lab wiki!
+Welcome to the lab!

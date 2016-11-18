@@ -772,3 +772,501 @@ foo.awesome();                    // LET ME INTRODUCE: HIPPO
 These operators can be used as many times as necessary.
 
 The contents of the module file are treated as if enclosed in a scope closure.
+
+
+
+## YDKJS 3: this & Object Prototypes
+
+The `this` keyword allows to implicitly pass along an object reference, leading to cleaner API design and easier reuse.
+
+The more complex the usage pattern is, the messier it is to pass a context parameter rather than the `this` context.
+
+`this` does not refer to the calling function's object like `self` in Rub. `this` does not refer to a function's lexical scope.
+
+Cannot use a `this` reference to look up something in a lexical scope. There is no bridge between `this` and lexical scope.
+
+
+### What is this
+
+`this` is not an author-time binding but a runtime binding. It is contextual based on the conditions at the function's invocation.
+
+The this binding has nothing to do with where a function is declared, but instead everything with the manner in which the function is called.
+
+
+### Call-Site
+
+Call-site - the location in code where a function is called (not where it is declared). It is in the invocation before the currently executing function.
+
+It is derived from the call-stack, the stack at functions that have been called to get to the current moment in execution.
+
+
+### Default this Binding
+
+This rule comes from the most common use case of function calls - standalone function invocation. The default catch-all rule for the `this` binding when none of the others apply.
+
+```javascript
+function foo() {
+  console.log(this.a);
+}
+
+var a = 2;
+foo();  // 2
+```
+
+- global variables are global-object properties.
+- `this.a` resolves to the global variable `a`.
+- default binding for `this` to the global object.
+- `foo()` is called with a plain undecorated function reference.
+- if strict mode, the global object is not eligible for the default binding, the `this` will be set to undefined.
+- the contents of `foo()` need to be strict for the default binding to be strict.
+
+
+### Implicit this binding
+
+When the call-site has a context object.
+
+```javascript
+function foo() {
+  console.log(this.a);
+}
+
+var obj = {a:2, foo: foo};
+obj.foo();  // 2
+```
+
+- The call-site uses `obj` context to reference the function, `obj` owns or contains the function reference at the time the function is called.
+- `foo()` is called, it's preceded by an object reference to `obj`, when there is a context-object for a function reference the implicit binding rule says that it's context object should be used for the function's `this` binding.
+- Because `obj` is the `this` fo the `foo()` call, `this.a` is synonymous with `obj.a`.
+- Only the top level of an object property reference chain matters to the call-site.
+
+
+### Losing Implicity
+
+The `this` binding from an implicitly bound function can lose that binding, and fall back to the default binding of either the global object or `undefined`, depending on Strict Mode.
+
+```javascript
+function foo() {
+  console.log(this.a);
+}
+
+var obj = {a: 2, foo: foo};
+var bar = obj.foo;   // function alias
+var a = 'global object';
+bar();  // global object
+```
+
+The call-site is what matters, the call site `bar()` is a plain, undecorated call, thus the default binding applies.
+
+```javascript
+function doFoo(fn) {
+  // fn is a reference to foo
+  fn();
+}
+
+doFoo(obj.foo);  // global object
+```
+
+Parameters passing is an implicit assignment, since the function is passed, it's an implicit reference assignment.
+
+
+### Explicit this Binding
+
+To force a function call to use a particular object for the `this` binding, without putting a property function reference on the object.
+
+Functions have `call` and `apply` methods. They both take as their first parameter an object to use for the `this`, and then invoke the function with that `this` specific.
+
+```javascript
+function foo() {
+  console.log(this.a);
+}
+
+var obj = {a: 2};
+
+foo.call(obj);   // 2
+```
+
+- Invoking `foo()` with explicit binding by `foo.call(..)` forces this `this` to be `obj`.
+- If a simple primitive value is passed (string, boolean or number) as the `this` binding, the primitive value is wrapped in its object form (`new String(..)`, `new Boolean(..)` or `new Number(..)`).
+- This is referred to as 'Boxing'.
+
+
+### Hard Binding
+
+```javascript
+function foo() {
+  console.log(this.a);
+}
+
+var obj = {a: 2};
+var bar = function() {
+  foo.call(obj);
+}
+
+bar();                 // 2
+setTimeout(bar, 100);  // 2
+bar.call(window);      // 2
+```
+
+- Create a function `bar()` which internally manually calls `foo.call(obj)`.
+- Forcing `foo` to bind `this` to `obj`.
+- No matter how later `bar` is being invoked, it will always manually invoke `foo` with `obj`.
+- This binding is explicit and strong - called hard binding.
+
+Typical hard-binding - creates a pass-through of any argument passed and any return values received.
+
+```javascript
+function foo(something) {
+  console.log(this.a, something);
+  return this.a + something;
+}
+
+var obj = {a: 2};
+var bar = function() {
+  return foo.apply(obj, arguments);
+}
+
+var b = bar(3);  // 2 3
+console.log(b);  // 5
+```
+
+or create a reusable helper:
+
+```javascript
+function bind(fn, obj) {
+  return function() {
+    return fn.apply(obj, arguments);
+  };
+}
+
+var bar = bind(foo, obj);
+```
+
+
+### ES5 Native Binding
+
+Hard binding is a common pattern and hence ES5 has a built-in utility, `Funcion.prototype.bind`.
+
+```javascript
+function foo(something) {
+  console.log(this.a, something);
+  return this.a + something;
+}
+
+var obj = {a: 2};
+var bar = foo.bind(obj);
+
+var b = bar(3);  // 2 3
+console.log(b);  // 5
+```
+
+The `bind(..)` returns a new function that is hardcoded to call the original function with the `this` context set as you specified.
+
+
+### new Binding
+
+Constructors in JavaScript are just functions that are called with the `new` keyword in from of them.
+
+They are not attached to classes or instantiation of a class. They are regular functions that are hijacked by the use of `new` in their invocation.
+
+```javascript
+something = new MyClass(..);
+```
+
+There is no such thing as "Constructor Functions", but rather construction calls of functions. When a function is invoked with a `new` in front of it (Constructor call), the following things are done automatically:
+
+1. A brand new object is constructed.
+2. The new object is `[Prototype]` linked.
+3. The new object is set as the `this` binding for that function call.
+4. Unless the function returns its own alternate object, the `new` invoked function call will automatically return the newly constructed object.
+
+```javascript
+function foo(a) {
+  this.a = a;
+}
+
+var bar = new foo(2);
+console.log(bar.a);   // 2
+```
+
+- By calling `foo` with new in front of it, a new object is constructed with the `this` is bound to it.
+- This is referred to as the `new` binding.
+
+
+### Determining this
+
+From a function call's call-site, in order of precedence, ask in order, stop when first rule applies:
+
+1. Is the function called with `new` (new binding)? If so, `this` is the newly constructed object.
+
+  `var bar = new foo();`
+
+2. Is the function called with `call` or `apply` (explicit binding), even hidden inside a `bind` hard binding? If so, `this` is the explicitly specified object.
+
+  `var bar = foo.call(obj2);``
+
+3. Is the function called with a context (implicit binding), otherwise knows as an owning or containing object? If so, `this` is that context object.
+
+  `var bar = obj1.foo();`
+
+4. Otherwise, default `this` binding. If in Strict Mode, pick `undefined` otherwise pick Global Object.
+
+
+### Binding Exceptions
+
+If you pass `null` or `undefined` as a `this` binding parameter to `call`, `apply` or `bind`. These values are effectively ignored, and instead the default binding rule applies to the invocation.
+
+```javascript
+function foo() {
+  console.log(this.a);
+}
+
+var a = 2;
+foo.call(null);  // 2
+```
+
+This would be done for spreading out arrays of values (`apply(...)`) as parameters in a function call or `bind()` can curry parameters (preset values).
+
+```javascript
+function foo(a, b) {
+  console.log('a: ' + a, 'b: ' + b);
+}
+
+// spreading out array as parameters
+foo.apply(null, [2, 3]);     // a: 2, b:3
+
+// currying with bind
+var bar = foo.bind(null, 2)  // a: 2, b: 3
+bar(3);                      // a: 2, b: 3
+```
+
+Be careful passing the `null` parameter to library code functions, can mutate global object by accident.
+
+
+## Objects
+
+There are two ways to create an object, declarative _literal_ form and the constructed form.
+
+```javascript
+var myObj = {
+  key: value;
+}
+
+var myObj = new Object();
+myObj.key = value;
+```
+
+The literal form can add one or more key/value pairs to the declaration. While with the constructed  form the properties are added one by one.
+
+
+#### Type
+
+The `string`, `boolean`, `number`, `null` and `undefined` types are not objects. There is a bug in the language that returns the string `"object"` for `typeof null`. `null` is it's own primitive type.
+
+Not everything in JavaScript is an object, unlike Ruby.
+
+
+#### Complex Primitives
+
+There are a few special subtypes of objects that are referred as complex primitives.
+
+- `function` is a subtype of `object` - callable object that can be handled like any other plain object in JavaScript.
+- `array` is a subtype of `object` - with extra behavior.
+
+
+#### Built-In Objects
+
+There are also object subtypes, they are related to their primitive counterparts: `String`, `Boolean`, `Object`, `Function`, `Array`, `Date`, `RegExp`, `Error`.
+
+These are built-in functions that can be used as constructors, which result in a newly constructed object of that subtype.
+
+```javascript
+var strPrimitive = "I am a string";
+typeof strPrimitive;                           // string
+strPrimitive instanceof String;                // false
+
+var strObject = new String('I am a string');
+typeof strObject;                              // object
+Object.prototype.toString.call(strObject);     // [object String]
+```
+
+The primitive value `"I am a string"` is not an object, it's a primitive literal and immutable value. To perform operations on it, such as checking length etc. a string object is required.
+
+- The language automatically coerces primitive to a String Object when necessary.
+- String literal construction is preferred in most cases.
+- `null` and `undefined` have no object form wrappers.
+- `Date` has no literal constructor.
+- `Object`, `Array`, `Function`, `RegExp` - are objects regardless of whether the literal or constructed form.
+- `Error` objects are created automatically when an exception is thrown, but can be also be created with the constructor `new Error(..)`.
+
+
+#### Contents / Properties
+
+Objects contents or properties are pointers or references to where the values are stored in memeory.
+
+```javascript
+myObject = {a: 2};
+myObject.a;         // 2   - property access
+myObject['a'];      // 2   - key access
+```
+
+The key access syntax uses a string to specify the location, the program can build up the value of the string to be evaluated.
+
+In object property names are always strings. If any other primitive is used it will always be converted to a string. This also includes numbers.
+
+Functions never belong to objects, functions are accessed on an object reference. Functions and methods are interchangeable in JavaScript.
+
+
+### Arrays
+
+Arrays assume numeric indexing, the values are stored in locations using indices. As positive integers from 0. Arrays are objects, you can add properties to the array:
+
+```javascript```
+var myArray = ["foo", 42, "bar"];
+myArray.baz = "baz";
+myArray.length;   // 3
+```
+
+If a property is added to an Array that can  be coerced to a number, it will become a numeric index and will be part of the array.
+
+
+### Property Descriptors
+
+Prior to ES5, the JavaScript language gave no direct way for the code to inspect and distinguish between the characteristics of properties: ie reusable / writable properties.
+
+```javascript
+var myObject = {a: 2};
+Object.getOwnPropertyDescriptor(myObject, 'a');
+// {value: 2, writable: true, enumerable: true, configurable: true}
+```
+
+Use `Object.defineProperty(..)` to add new properties or modify existing ones.
+
+```javascript
+Object.defineProperty(myObject, "a", {
+  value: 2,
+  writable: false,
+  configurable: true,
+  enumerable: true
+});
+
+myObject.a = 3;
+myObject.a  // 2
+```
+
+- Changing configurable to `false` is a one-way action and cannot be undone.
+- The only exception is changing writable from `true` to `false`.
+- It also prevents the `delete` operator to remove an existing property.
+
+`delete` is used to remove object properties directly from the object in question. If an object property is the last remaining reference to some object or function, it removes the reference and the unreferenced object / function can be garbage collected.
+
+`enumerable` controls whether a property will show in a certain object-property enumerations, such as `for..in` loop
+
+
+#### Object Constraints
+
+By combining `writable: flase` and `configurable: false`, you can create a constant as an object property.
+
+```javascript
+Object.defineProperty(myObject, "FAVOURITE_NUMBER", {
+  value: 42, writable: false, configurable: false
+});
+```
+
+
+#### Prevent Extensions
+
+To prevent an object from having new properties added to it, but otherwise make all other properties unchaged.
+
+```javascript
+var myObject = {a: 3};
+Object.preventExtensions(myObject);
+
+myObject.b = 3;
+myObject.b;  // undefined
+```
+
+#### Seal
+
+`Object.seal(..)` creates a sealed object, refuses extensions and adds `configurable: false`.
+
+- Cannot add any more properties
+- Cannot reconfigure existing properties
+- But can modify values.
+
+
+#### Freeze
+
+`Object.freeze(..)` creates a frozen object, which is the same as sealing the object and making all data properties as `writable: false`, so their values cannot change.
+
+- This is the highest level of immutability that an object can attain.
+- Prevents changes to the object or to any of its direct properties.
+- Contents of any referenced objects are unaffected.
+
+To deep freeze an object call `Object.freeze(..)` on it, then recursively freeze over the object references and call `Object.freeze(..)` on them.
+
+
+### Getters and Setters
+
+The default `[[PUT]]` and `[[GET]]` operators for objects completely control how values are set to existing or new properties, or retrieved from existing properties.
+
+ES5 introduced a way to override part of the default operations on the property level, the use of getters and setters.
+
+- Getters are properties that call a hidden function to retrieve a value.
+- Setters are properties that call a hidden function to set a value.
+- When a property has a defined getter or setter or both, its definition becomes an accessor descriptor.
+
+For accessor descriptors the `value` and `writable` characteristics are ignored, instead JavaScript the `set` and `get` characteristics of the property, as well as `configurable` and `enumerable`.
+
+```javascript
+var myObject = {
+  // define getter for a
+  get a() { return 2; }
+};
+
+Object.defineProperty(
+  myObject,                                 // target
+  "b",                                      // property name
+  {                                         // descriptor
+    get: function() { return this.a * 2 },  // getter for b
+    enumerable: true                        // make sure b shows as a property
+  }
+);
+
+myObject.a;  // 2
+myObject.b;  // 4
+```
+
+The setter can be created either via an object literal or explicit definition syntax.
+
+It is a good practice to define both a setter and a getter for a property, to avoid unexpected behavior.
+
+```javascript
+var myObject = {
+  get a() { return this._a_; },
+  set a(val) { this._a_ = val * 2;}
+};
+
+myObject.a = 2;
+myObject.a;   // 4
+```
+
+
+### Existence
+
+Can ask an object if it has a certain property without asking to get that property's value.
+
+```javascript
+var myObject = { a: 2 };
+('a' in myObject);     // true
+('b' in myObject);    // false
+
+myObject.hasOwnProperty('a');  // true
+myObject.hasOwnProperty('b');  // false
+```
+
+- The `in` operator checks if a property is in the object, or if it exists on the prototype chain object traversal.
+- The `hasOwnProperty(..)` function checks to see if only `myObject` has the property or not, without looking in the prototype chain.
+
+`hasOwnProperty(..)` is accessible for all normal objects via delegation to `Object.prototype`, but if an object is created without a link to `Object.prototype` via `Object.create(null)`. The `hasOwnProperty(..)` would fail.
+
+In this scenario use `Object.prototype.hasOwnProperty.call(myObject, 'a')`, which borrows the base `hasOwnProperty(..)` method and uses explicit binding to apply it against `myObject`.

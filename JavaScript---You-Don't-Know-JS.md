@@ -1274,3 +1274,18 @@ myObject.hasOwnProperty('b');  // false
 `hasOwnProperty(..)` is accessible for all normal objects via delegation to `Object.prototype`, but if an object is created without a link to `Object.prototype` via `Object.create(null)`. The `hasOwnProperty(..)` would fail.
 
 In this scenario use `Object.prototype.hasOwnProperty.call(myObject, 'a')`, which borrows the base `hasOwnProperty(..)` method and uses explicit binding to apply it against `myObject`.
+
+
+### Enumeration
+
+```javascript
+var myObject = { };
+Object.defineProperty(myObject, 'a', { enumerable: true, value: 2 });   // enumerable, as normal
+Object.defineProperty(myObject, 'b', { enumerable: false, value: 3 });  // non-enumerable
+
+myObject.b;                        // 3
+('b' in myObject);                 // true
+for(var k in myObject) {
+  console.log(k, myObject[k]);     // "a" 2
+}
+```

@@ -1,3 +1,7 @@
+- [YDKJS 1: Up and Going](#ydkjs-1-up-and-going)
+- [YDKJS 2: Scope and Closures](#ydkjs-2-scope-and-closures)
+- [YDKJS 3: this & Object Prototypes](#ydkjs-3-this--object-prototypes)
+
 ## YDKJS 1: Up and Going
 
 ### JS Built In Variable Types

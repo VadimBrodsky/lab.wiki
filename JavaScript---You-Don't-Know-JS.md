@@ -1278,6 +1278,8 @@ In this scenario use `Object.prototype.hasOwnProperty.call(myObject, 'a')`, whic
 
 ### Enumeration
 
+Whether the property of an object appears in loops, such as `for...in` loop.
+
 ```javascript
 var myObject = { };
 Object.defineProperty(myObject, 'a', { enumerable: true, value: 2 });   // enumerable, as normal
@@ -1289,3 +1291,19 @@ for(var k in myObject) {
   console.log(k, myObject[k]);     // "a" 2
 }
 ```
+
+Although a `for..in` loop works on all JS objects, it is better to use an index for loop for arrays to have expected behavior.
+
+```javascript
+myObject.proprtyIsEnumerable('a');   // true
+myObject.proprtyIsEnumerable('b');   // false
+
+Object.keys(myObject);                 // ["a"]
+Object.getOwnPropertyNames(myObject);  // ["a", "b"];
+```
+
+- `proprtyIsEnumerable()` - checks is property name exists and also is `enumerable: true`.
+- `Object.keys()` - returns an array of all enumerable properties, on the direct object only.
+- `Object.getOwnPropertyNames()` - returns an array of all properties, enumerable or not, on the direct object only.
+
+

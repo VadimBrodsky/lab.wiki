@@ -15,3 +15,48 @@
 - The authored code is a the body of that function
 - `require` is a function, that you pass a path to
 - `module.exports` is what the require function returns
+- `module.exports` cannot be referenced to something else, but can be mutated
+- Node supports ES2015 modules as well
+
+
+Node modules are wrapped in IIFE funcions:
+
+```javascript
+(function (exports, require, module, __filename, __dirname) {
+  var greet = function() {
+    console.log('hello');
+  };
+
+  module.exports = greet;
+});
+```
+
+And executed:
+
+```javascript
+fn(module.exports, require, module, filename, dirname);
+```
+
+Requiring native modules:
+
+```javascript
+const util = require('util');   // native modules do not need relative path
+
+var name = 'Jon Snow';
+ver greetng = util.format('You know nothing, %s', name);
+util.log(greeting);
+```
+
+Using ES2015 modules in Node
+
+```javascript
+// greet.js
+export function greet() {
+  console.log('hello');
+}
+
+// app.js
+import * as greetr from 'greet';
+greet.greet();
+```
+

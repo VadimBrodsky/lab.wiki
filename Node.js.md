@@ -19,7 +19,7 @@
 - Node supports ES2015 modules as well
 
 
-Node modules are wrapped in IIFE funcions:
+Node modules are wrapped in IIFE functions:
 
 ```javascript
 (function (exports, require, module, __filename, __dirname) {
@@ -59,4 +59,13 @@ export function greet() {
 import * as greetr from 'greet';
 greet.greet();
 ```
+
+
+## Events and Event Emitter
+
+- Event: something that has happened in our app that we can respond to.
+- Node has 2 different kinds of events
+  - System events - from C++ Core (`libuv`)
+  - Custom events - from JavaScript Core (Event Emitter)
+- System events often trigger JavaScript events
 

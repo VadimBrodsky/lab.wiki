@@ -69,3 +69,17 @@ greet.greet();
   - Custom events - from JavaScript Core (Event Emitter)
 - System events often trigger JavaScript events
 
+
+
+## Error-First Callback
+
+Callbacks take an error object as their first parameter.
+
+- `null` if no error, otherwise will contain an object defining the error.
+- This is a standard so we know in what order to place the parameters in the callbacks.
+
+```javascript
+doSomethingAsync(function(err, data){
+  // callback
+});
+```

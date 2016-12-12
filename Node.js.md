@@ -83,3 +83,8 @@ doSomethingAsync(function(err, data){
   // callback
 });
 ```
+
+
+## Pipe
+
+Connecting two separate streams by writing to one stream what is being read from another. For example, piping from a readable stream to a writable stream.

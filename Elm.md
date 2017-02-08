@@ -90,6 +90,13 @@ title message times =
 -- Call it as any other function
 title "hello" 2
 
+-- If statements are like ternary operators in JS, always have an else
+pluralize singular plural quantity =
+  if quantity == 1 then
+    singular
+  else
+    plural
+
 -- Concatenating strings with ++
 "hello" ++ " " ++ "world"
 

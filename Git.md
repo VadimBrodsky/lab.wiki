@@ -13,6 +13,15 @@ git config --global user.email your.email@example.com
 git config --global core.editor "subl -w"
 ```
 
+## Setup SSH Keys
+ 
+- Generate new SSH identity `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`                                                                
+- Check if SSH Agent is running `ps -e | grep [s]sh-agent`
+- Start SSH Agent `ssh-agent /bin/bash`                                                                                                            
+- Load identity into SSH agent `ssh-add ~/.ssh/id_rsa`                                                                                             
+- List SSH commands that the agent is managing `ssh-add ~/.ssh/id_rsa`                                                                             
+- Check connection to Github `ssh -T git@github.com`
+
 
 ## Checkout
 - Checkout the previous repository and discard all current changes.

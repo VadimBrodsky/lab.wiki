@@ -1,3 +1,14 @@
+# Building NeoVim
+```bash
+sudo apt-get install git
+sudo apt-get install libtool libtool-bin autoconf automake cmake g++ pkg-config unzip
+git clone https://github.com/neovim/neovim.git
+git checkout v0.2.0
+make CMAKE_BUILD_TYPE=RelWithDebInfo
+sudo make install
+```
+
+
 # Moving Around
 - `hjkl` - left, down, up, right
 - `-` - up char

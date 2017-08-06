@@ -1348,6 +1348,11 @@ Future values can indicate either a success or failure. They normalize the now a
 
 To consistently handle both now and later, make both of them later: all operations become async.
 
+- Promises are time-independent, thus an be composed in predictable ways regardless of the timing or outcome underneath.
+- Promises become externally immutable once resolved.
+- Promise resolution is a flow control mechanism.
+- The event notification tells that an async action has completed but also that it's OK to continue to the next step.
+
 ```javascript
 // add async a + b using callbacks
 function add(getX, getY, cb) {
@@ -1389,3 +1394,31 @@ add(fetchX(), fetch())
 });
 ```
 
+Promise "Events", using a revealing constructor.
+
+```javascript
+function foo(x) {
+  // start doing something that could take a while
+
+  // construct and return a promise
+  return new Promise(function(resolve, reject) {
+    // eventually call resolve() or reject() resolution callbacks
+  });
+}
+
+function bar(fooPromise) {
+// listen for foo() to complete
+  fooPromise.then(
+    function() {
+      // foo() has now finished, do bar's task
+    },
+    function() {
+      // something went wrong in foo()
+    }
+  );
+}
+
+var p = foo(42);
+bar(p);
+baz(p)
+```

@@ -1310,7 +1310,13 @@ Object.getOwnPropertyNames(myObject);  // ["a", "b"];
 
 ## YDKJS 5: Async and Performance
 
-### Error-First Callback Style
+
+### Callbacks
+
+Suffer from inversion of control in that they are implicitly give control over to another party to invoke the continuation of your program. This can lead to trush issues: whether the callback was called more times than expected, was it called too early or too late, or not at all.
+
+
+#### Error-First Callback Style
 
 - Also called Node style
 - First argument of a single callback is reserved for an error object if any.
@@ -1332,3 +1338,54 @@ function response(err, data) {
 
 ajax('http://example.com', response);
 ```
+
+
+### Promises
+
+A promise is a time independent future value that solves the problem of inversion of control, allows the program to know when a async task has finished to continue safely. 
+
+Future values can indicate either a success or failure. They normalize the now and later, it behaves the same across now and later times, making async code easier to reason about.
+
+To consistently handle both now and later, make both of them later: all operations become async.
+
+```javascript
+// add async a + b using callbacks
+function add(getX, getY, cb) {
+  var x,y;
+  getX(function(xVal) {
+    x = xVal;
+    // both are ready?
+    if (y != undefined) {
+      cb(x + y);  // send along the sum
+    }
+  });
+}
+getY(function(yVal) {
+  y = yVal;
+  // both are ready?
+  if (x != undefined) {
+    cb(x + y): // send along the sum
+  }
+});
+
+// fetchX and fetchY are sync or async function
+add(fetchX, fetchY, function(sum) {
+  console.log(sum);
+})
+```
+
+```javascript
+// add async a + b using promises
+function add(xPromise, yPromise) {
+  return Promise.all([xPromise, yPromise])
+  .then(function(values) {
+    return values[0] + values[1];
+  });
+}
+
+add(fetchX(), fetch())
+.then(function(sum) {
+  console.log(sum);
+});
+```
+

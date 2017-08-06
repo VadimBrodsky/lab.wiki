@@ -1,6 +1,7 @@
 - [YDKJS 1: Up and Going](#ydkjs-1-up-and-going)
 - [YDKJS 2: Scope and Closures](#ydkjs-2-scope-and-closures)
 - [YDKJS 3: this & Object Prototypes](#ydkjs-3-this--object-prototypes)
+- [YDKJS 5: Async and Performance](#ydkjs-5-async-and-performance)
 
 ## YDKJS 1: Up and Going
 
@@ -1307,3 +1308,27 @@ Object.getOwnPropertyNames(myObject);  // ["a", "b"];
 - `Object.getOwnPropertyNames()` - returns an array of all properties, enumerable or not, on the direct object only.
 
 
+## YDKJS 5: Async and Performance
+
+### Error-First Callback Style
+
+- Also called Node style
+- First argument of a single callback is reserved for an error object if any.
+- If success, the error argument will be empty / falsy.
+- Subsequent arguments will be the successful data.
+- May get both success and error signals, or neither.
+
+```javascript
+function response(err, data) {
+  // error?
+  if(err) {
+    console.log(err);
+  }
+  // otherwise, assume success
+  else {
+    console.log(data);
+  }
+}
+
+ajax('http://example.com', response);
+```

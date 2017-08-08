@@ -1313,7 +1313,13 @@ Object.getOwnPropertyNames(myObject);  // ["a", "b"];
 
 ### Callbacks
 
-Suffer from inversion of control in that they are implicitly give control over to another party to invoke the continuation of your program. This can lead to trush issues: whether the callback was called more times than expected, was it called too early or too late, or not at all.
+Suffer from inversion of control in that they are implicitly give control over to another party to invoke the continuation of your program. This can lead to trush issues: 
+
+- call the callback too early
+- call the callback too late or never
+- call the callback few or too many times
+- fail to pass any necessary environment parameters
+- swallow any errors / exceptions that may happen
 
 
 #### Error-First Callback Style
@@ -1421,4 +1427,22 @@ function bar(fooPromise) {
 var p = foo(42);
 bar(p);
 baz(p)
+```
+
+
+### Duck Typing Thenable
+
+How to determine if a value is a real promise. `p instanceof Promise` is not always sufficient.
+
+- Promises define a "thenable" as ab object or a function
+- Has `.then()` on it
+- Can someimes incorrectly idenfity something as a Primise when it isn't
+
+```javascript
+if( p !== null && 
+    ( typeof p === 'object' ||
+      typeof p === 'function') && 
+    typeof p.then === 'function') {
+  // assume it is a thenable
+}
 ```

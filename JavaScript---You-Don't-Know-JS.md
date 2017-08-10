@@ -1436,7 +1436,7 @@ How to determine if a value is a real promise. `p instanceof Promise` is not alw
 
 - Promises define a "thenable" as ab object or a function
 - Has `.then()` on it
-- Can someimes incorrectly idenfity something as a Primise when it isn't
+- Can sometimes incorrectly identify something as a Promise when it isn't
 
 ```javascript
 if( p !== null && 
@@ -1445,4 +1445,123 @@ if( p !== null &&
     typeof p.then === 'function') {
   // assume it is a thenable
 }
+```
+
+
+### Errors
+
+If at any point in the creation of a Promise, or in the observation of the resolution a JS exception error occurs (TypeError or ReferenceError) that exeption will be caught and will force the Promise in question to become rejeted.
+
+Promises then all JS exceptions into asynchronous behavior.
+
+```javascript
+const p = new Promise((resolve, reject) => {
+  foo.bar();
+  resolve(42);
+});
+
+p.then(function fullfilled() {
+    // never gets here
+  }, function rejected(err) {
+    // err will be a TypeError excpetion object from foo.bar()
+});
+```
+If a Promise is fulfilled by there is a JS exception error during the observation:
+
+```javascript
+const p = new Promise((resolve, reject) => {
+  resolve(42);
+});
+
+p.then(function fullfilled(msg) {
+    foo.bar()
+    console.log(msg);  // never gets here
+  },
+  function rejected(err) {
+    // never gets here
+  }
+);
+
+// the next chaingable .then will be a rejected promise
+```
+
+### Trustable Promise
+
+If an immediate, non-promise, non-thenable value is passed to `Promise.resolve()`, get a fullfilled promise back, fullfilled with that value.
+
+```javascript
+// p1 and p2 will behave the same
+const p1 = new Promise((res, rej) => resolve(42));
+const p2 = Promise.resolve(42);
+```
+
+If a promise is passed to `Promise.resolve()`, get a promise back:
+
+```javasript
+const p1 = Promise.resolve(42);
+const p2 = Promise.resolve(p1);
+
+p1 === p2; // true
+```
+
+If a non-promise thenable is passed to `Promise.resolve()` it will attempt to unwrap that value, unwrapping will keep going until a concrete final non-promise like value is extracted.
+
+```javascript
+const p = {
+  then(cb) { cb(42); },
+};
+
+Promise.resolve(p).then(
+  function fullfilled(val) {
+    console.log(val); // 42
+  },
+  function rejected(err) {
+    // never gets here
+  }
+);
+
+```
+
+There is not downside to filter through `Promise.resolve()` to gain trust.
+
+
+### Chain Flow
+
+Can string multiple Promises together to represent a sequence of async steps.
+
+- Every time `then(..)` is called on a Promise, it creates and returns a new Promise, which can be chained with.
+- Whatever value gets back fro `then(..)` call fulfillment callback, is automatically set as the fullfillment on the chained Promise.
+
+```javascript
+const p = Promise.resolve(21);
+
+const p2 = p.then((v) => {
+  console.log(v);  // 21
+
+  // fullfill p2 with value 42
+  return v * 2;
+});
+
+// chain off p2
+p2.then((v) => {
+  console.log(v); // 42
+});
+```
+
+The same resolving and unwrapping is happening if `return` a thenable or Promise from the fullfillment or rejection handler as in `Promise.resolve()`.
+
+```javascript
+const p = Promise.resolve(21);
+p.then((v) => {
+  console.log(v); // 21
+
+  // create a promise and return it
+  // it gets unwrapped
+  return new Promise((res, rej) => {
+    // fullfill value 42
+    resolve(v * 2);
+  });
+}).then((v) => {
+  console.log(v); // 42
+});
 ```

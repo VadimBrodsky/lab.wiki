@@ -103,3 +103,15 @@ FONFh7HgQ
 - No need for user access lookups
 
 
+## JWT Storage
+
+- Once the JWT received from the server, it needs to be stored in the user's browser
+- Storing in memory will lose the session if the page is refreshed
+- JWTs are usually stored in browser storage (local storage or session storage) or in HTTP-only cookies
+- Token expiry is usually around 1 hour, so if a token is stolen it would get invalidated
+- If the user has a token in the browser he is logged in, it it's gone he is logged out
+
+
+
+
+

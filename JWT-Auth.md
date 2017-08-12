@@ -112,6 +112,29 @@ FONFh7HgQ
 - If the user has a token in the browser he is logged in, it it's gone he is logged out
 
 
+To Authenticate using JWT:
 
 
+```javascript
+function _doAuthentication(endpoint, values) {
+  return this.fetch(`${API_URL}/${endpoint}`, { 
+    method: 'POST', 
+    body: JSON.stringify(values),
+    headers: { 'Content-Type': 'application/json' }
+  });
+}
+
+function login(user, password) {
+  return _doAuthentication('users/authenticate', { user, password });
+}
+```
+
+To Logout:
+
+```javascript
+function logout() {
+  // Clear user token and profile data from localStorage
+  localStorage.removeItem('token');
+}
+```
 

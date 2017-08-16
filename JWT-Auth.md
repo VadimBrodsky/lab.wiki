@@ -1,7 +1,4 @@
-- [Token Decoder](https://jwt.io/)
-- [Slides](https://frontendmasters.com/assets/resources/ryanchenkie/secure-auth.pdf)
-
-## JSON Web Token
+## JSON Web Tokens
 
 - An open standard: RFC 7519
 - Method of transferring claims or assertions between two parties securely via a JSON payload
@@ -137,4 +134,9 @@ function logout() {
   localStorage.removeItem('token');
 }
 ```
+
+
+## Additional Resouces
+- [Token Decoder](https://jwt.io/)
+- [Slides](https://frontendmasters.com/assets/resources/ryanchenkie/secure-auth.pdf)
 

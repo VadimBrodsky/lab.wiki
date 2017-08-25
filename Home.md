@@ -1,5 +1,6 @@
 [Welcome](Welcome) to the lab!
 
+## Notes
 - [Bash](Bash)
 - [Clojure](Clojure)
 - [CoffeeScript](CoffeeScript)
@@ -21,3 +22,6 @@
 - [SQLite](SQLite-3)
 - [Ubuntu](Ubuntu)
 - [Vim](Vim)
+
+## Projects
+- [JS RSS Reader](RSS-Reader)

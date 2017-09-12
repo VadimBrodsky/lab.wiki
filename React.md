@@ -46,7 +46,7 @@ JSX boolean attributes:
 <input name='Name' disabled={true} />
 ```
 
-JSX comments
+JSX comments:
 ```javascript
 let userLevel = 'admin';
 {/*
@@ -55,13 +55,13 @@ let userLevel = 'admin';
 {userLevel === 'admin' && <AdminMenu />}
 ```
 
-JSX spread syntax
+JSX spread syntax:
 ```javascript
 const props = { msg: 'Hello', recipient: 'World' };
 <Component {...props} />
 ```
 
-JSX Gotchas
+JSX Gotchas:
 ```javascript
 // className instread of class
 <div className='box'></div>

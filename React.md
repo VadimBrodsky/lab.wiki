@@ -39,13 +39,15 @@ ReactDOM.render(reactElement, mountPoint, function cb() {
 
 ### JSX
 
+JSX is syntactic sugar around `React.createElement`.
+
+JSX boolean attributes:
 ```javascript
-// jsx boolean attributes
 <input name='Name' disabled={true} />
 ```
 
+JSX comments
 ```javascript
-// jsx comments
 let userLevel = 'admin';
 {/*
   Show the admin menu of the userLevel is 'admin'
@@ -53,12 +55,13 @@ let userLevel = 'admin';
 {userLevel === 'admin' && <AdminMenu />}
 ```
 
+JSX spread syntax
 ```javascript
-// jsx spread syntax
 const props = { msg: 'Hello', recipient: 'World' };
 <Component {...props} />
 ```
 
+JSX Gotchas
 ```javascript
 // className instread of class
 <div className='box'></div>

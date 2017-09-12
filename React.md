@@ -58,3 +58,27 @@ let userLevel = 'admin';
 const props = { msg: 'Hello', recipient: 'World' };
 <Component {...props} />
 ```
+
+```javascript
+// className instread of class
+<div className='box'></div>
+
+// htmlFor instread of for
+<label htmlFor='email'>Email</lable>
+<input name='email' type='email' />
+
+// html entities and emoji
+// use UTF8 and Unicode directly in JS
+<ul>
+  <li>phone: {'\u0260e'}</li>
+  <li>star: {'\u2606'}</li>
+  <li>dolphin: {'\udD83D\uDC2C'}</li>
+</ul>
+
+// need to preprent data- only to native dom attributes
+<div className='box' data-dismissible={true} />
+<Message dismissible={true} />
+
+// aria attributes are supported, prepended by aria-
+<div aria-hidden={true} />
+```

@@ -78,11 +78,11 @@ const props = { msg: 'Hello', recipient: 'World' };
 
 JSX Gotchas:
 ```javascript
-// className instread of class
+// className instead of class
 <div className='box'></div>
 
-// htmlFor instread of for
-<label htmlFor='email'>Email</lable>
+// htmlFor instead of for
+<label htmlFor='email'>Email</label>
 <input name='email' type='email' />
 
 // html entities and emoji
@@ -99,4 +99,40 @@ JSX Gotchas:
 
 // aria attributes are supported, prepended by aria-
 <div aria-hidden={true} />
+```
+
+
+### ReactComponent
+
+A `ReactComponent` is a JS object that at a minimum has a `render()` function. Render is expected to return a `ReactElement`. The goal of a `ReactComponent` is:
+
+- To `render()` a `ReactElement` tree
+  - a single child element
+  - a virtual representation of a DOM component
+  - or return a falsy value of `null` or `false`, will render an empty element a `<noscript />` tag, also removes a tag from the page.
+- Attach functionality to this section of the page
+  - attaching event handlers
+  - managing state
+  - interacting with children
+
+Creating a `ReactComponent`:
+
+```javascript
+import React from 'react';
+
+// React.createClass
+const App = React.createClass({
+  render: function() {} // require method
+});
+export default App;
+```
+
+```javascript
+import React from 'react';
+
+// ES2015 class
+class App extends React.Component {
+  render() // required method
+}
+export default App;
 ```

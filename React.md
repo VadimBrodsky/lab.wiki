@@ -25,3 +25,13 @@ For each piece of state:
 - Find a common owner component, a single components above all the components that need the sate in the hierarchy
 - Either the common owner or another component higher up in the hierarchy should own the state
 - If you can't find a component where it make sense to own the state, create a new component to simply for simply holding the state and add it somewhere in the hierarchy above the common owner component.
+
+
+### Other
+
+```javascript
+// render accepts a third, callback argument
+ReactDOM.render(reactElement, mountPoint, function cb() {
+ // The React app has been rendered / updated
+});
+```

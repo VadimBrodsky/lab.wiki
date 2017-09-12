@@ -39,7 +39,22 @@ ReactDOM.render(reactElement, mountPoint, function cb() {
 
 ### JSX
 
-JSX is syntactic sugar around `React.createElement`.
+JavaScript Syntax Extension is syntactic sugar around `React.createElement`.
+
+```javascript
+const Message = props => (<div>{props.text}</div>);
+const reactComponent = (<Message text="Hello world" />);
+
+// transpiles to:
+var Message = function Message(props) {
+  return React.createElement(
+    "div",
+    null,
+    props.text
+  );
+};
+var reactComponent = React.createElement(Message, { text: "Hello world" });
+```
 
 JSX boolean attributes:
 ```javascript

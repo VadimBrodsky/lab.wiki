@@ -27,11 +27,34 @@ For each piece of state:
 - If you can't find a component where it make sense to own the state, create a new component to simply for simply holding the state and add it somewhere in the hierarchy above the common owner component.
 
 
-### Other
+### ReactDom
 
 ```javascript
 // render accepts a third, callback argument
 ReactDOM.render(reactElement, mountPoint, function cb() {
  // The React app has been rendered / updated
 });
+```
+
+
+### JSX
+
+```javascript
+// jsx boolean attributes
+<input name='Name' disabled={true} />
+```
+
+```javascript
+// jsx comments
+let userLevel = 'admin';
+{/*
+  Show the admin menu of the userLevel is 'admin'
+*/}
+{userLevel === 'admin' && <AdminMenu />}
+```
+
+```javascript
+// jsx spread syntax
+const props = { msg: 'Hello', recipient: 'World' };
+<Component {...props} />
 ```

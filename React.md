@@ -136,3 +136,9 @@ class App extends React.Component {
 }
 export default App;
 ```
+
+### Props and State
+
+Props are immutable pieces of data that are passed into child components from parents.
+
+Component's state is where data is held, local to a component. Typically when the component's state changes the component needs to be re-rendered. State is private to the component and mutable.

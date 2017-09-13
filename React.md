@@ -17,6 +17,7 @@ Represent state with as few data points as possible, [Thinking in React](https:/
 3. Can you compute it based on any other state or props in your component? If so, it is not state.
 
 
+
 ### Determine in which component each piece of state should live
 
 For each piece of state:
@@ -27,6 +28,7 @@ For each piece of state:
 - If you can't find a component where it make sense to own the state, create a new component to simply for simply holding the state and add it somewhere in the hierarchy above the common owner component.
 
 
+
 ### ReactDom
 
 ```javascript
@@ -35,6 +37,7 @@ ReactDOM.render(reactElement, mountPoint, function cb() {
  // The React app has been rendered / updated
 });
 ```
+
 
 
 ### JSX
@@ -137,8 +140,108 @@ class App extends React.Component {
 export default App;
 ```
 
+
+
 ### Props and State
 
-Props are immutable pieces of data that are passed into child components from parents.
+Props are immutable pieces of data that are passed into child components from parents. Component's state is where data is held, local to a component. Typically when the component's state changes the component needs to be re-rendered. State is private to the component and mutable.
 
-Component's state is where data is held, local to a component. Typically when the component's state changes the component needs to be re-rendered. State is private to the component and mutable.
+Props are the input to the components, any JavaScript object can be passed through props.
+
+```javascript
+<div>
+  <Header headerText="Hello world" />
+</div>
+```
+
+
+#### PropTypes
+
+Way to validate the values that are passed in through the props. Need to be added as NPM dependency module `prop-types`:
+
+```javascript
+class Map extends React.Component {
+  static propTypes = {
+    lat: PropTypes.number,
+    lng: PropTypes.number,
+    zoom: PropTypes.number,
+    place: PropTypes.object,
+    markers: PropTypes.array,
+  };
+}
+```
+
+
+#### Default Props
+
+If on initial value is set in the props use the default:
+
+```javascript
+class Counter extends React.Component {
+  static defaultProps = {
+    initialValue: 1,
+  }
+}
+
+<Counter />
+<Counter initialValue={1} />
+```
+
+
+### Context
+
+A prop that is exposed globally, specifying `context` allows to automatically pass down variables from component to component, rather than needing to pass down props at every level. The parent component needs to define `childContextTypes` and `getChildContext`:
+
+```javascript
+class Messages extends React.Component {
+  static propTypes = {
+    users: PropTypes.array.isRequired,
+    initialActiveChatIdx: PropTypes.number,
+    messages: PropTypes.array.isRequired
+  };
+  
+  static childContextTypes = {
+    users: PropTypes.array,
+    userMap: PropTypes.object,
+  }
+  
+  getChildContext() {
+    return {
+      users: this.getUser(),
+      userMap: this.getUserMap(),
+    };
+  }
+  
+  render() {
+    return (
+      <div>
+        <TheadList />
+        <ChatWindow />
+      </div>
+    );
+  }
+}
+```
+
+The child components get the context types automatically, set to `this.context` object. If `contextTypes` is defined on a component, several of the lifecycle methods will get additional `nextContext` argument. In functional stateless components `context` is passed as the second argument.
+
+```javascript
+class ThreadList extends React.Component {
+  static contextTypes = {
+    users: PropTypes.array,
+  };
+}
+
+class ChatWindow extends React.Components {
+  static contextTypes = {
+    userMap: PropTypes.object,
+  };
+}
+
+class CharMessage extends React.Component {
+  static contextTypes = {
+    userMap: PropTypes.object,
+  };
+}
+```
+

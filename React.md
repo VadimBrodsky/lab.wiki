@@ -245,3 +245,7 @@ class CharMessage extends React.Component {
 }
 ```
 
+
+### State
+
+Components that hold local-mutable data are stateful components.

@@ -9,11 +9,6 @@ tmux new -s session_name
 tmux new -s background_session -d
 ```
 
-Detach from a session
-```
-<prefix> d
-```
-
 Listing sessions
 ```shell
 tmux list-sessions
@@ -37,6 +32,8 @@ tmux kill-session -t session_name
 New session with named window
 ```shell
 tmux new -s session_session -n window_name
+new-window -n window_name
+new-window -n processes "htop"  # initial command for the window
 ```
 
 
@@ -48,7 +45,7 @@ tmux new -s session_session -n window_name
 <P> , - rename window
 <P> n - next window
 <P> p - previous window
-<P> 1 - jump to window 1
+<P> 1 - jump to window 1 (0..9)
 <P> f - find window by name
 <P> w - select window from list
 <P> & - kill window with confirmation
@@ -59,5 +56,8 @@ tmux new -s session_session -n window_name
 <P> o - cycle through the panes
 <P> up / down / left / right - to move around the panes
 <P> space - cycle through pane layouts
-<p> x - kill pane with confitmation
+<p> x - kill pane with confirmation
+
+<P> : - enter command mode
+<P> ? - list of predefined tmux keybindings
 ```

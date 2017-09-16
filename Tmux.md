@@ -32,6 +32,8 @@ tmux kill-session -t session_name
 New session with named window
 ```shell
 tmux new -s session_session -n window_name
+
+# command mode
 new-window -n window_name
 new-window -n processes "htop"  # initial command for the window
 ```

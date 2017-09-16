@@ -42,6 +42,7 @@ tmux new -s session_session -n window_name
 
 ### Prefix commands
 ```
+# Windows
 <P> d - detach from session
 <P> c - create new window
 <P> , - rename window
@@ -52,4 +53,11 @@ tmux new -s session_session -n window_name
 <P> w - select window from list
 <P> & - kill window with confirmation
 
+# Panes
+<P> % - split window vertically
+<P> " - split window horizontally
+<P> o - cycle through the panes
+<P> up / down / left / right - to move around the panes
+<P> space - cycle through pane layouts
+<p> x - kill pane with confitmation
 ```

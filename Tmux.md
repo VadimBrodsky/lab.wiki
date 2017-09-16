@@ -63,3 +63,110 @@ new-window -n processes "htop"  # initial command for the window
 <P> : - enter command mode
 <P> ? - list of predefined tmux keybindings
 ```
+
+
+### Sample Configuration
+
+```conf
+# TMUX Configuration
+# ==============================================
+# set-option / set - set an option
+# unbind-key / unbind - unbinds a key binding 
+# setw / set-window-option - set window specific option
+
+# -g flag - sets the option to global
+# \; user to separate a series of commands
+
+# to reload tmux configuration
+# :source-file ~/.tmux.conf
+
+
+# Global Settings
+# ==============================================
+
+# Set the tmux prefix to C-a
+set -g prefix C-a
+unbind C-b
+
+# Decrease the escape time, better for Vim
+set -sg escape-time 1
+
+# Change window numbering
+set -g base-index 1
+setw -g pane-base-index 1
+
+# Enable mouse interaction with tmux
+# setw -g mode-mouse off
+setw -g mode-mouse on
+set -g mouse-select-pane on
+set -g mouse-resize-pane on
+set -g mouse-select-window on
+
+
+# Custom Keybindings
+# ==============================================
+# bind - to bind new keys
+# -n flag - bind without the prefix
+# -r flag - key binding may repeat
+
+# reload configuration
+bind r source-file ~/.tmux.conf \; display "Reloaded!"
+
+# send C-a instead of prefix when pressed twice
+bind C-a send-prefix
+
+# window splits
+bind | split-window -h
+bind - split-window -v
+
+# setting window movement to hjkl
+bind h select-pane -L
+bind j select-pane -D
+bind k select-pane -U
+bind l select-pane -R
+
+# cycle through windows
+bind -r C-h select-window -t :-
+bind -r C-l select-window -t :+
+
+# resize panes
+bind H resize-pane -L 5
+bind J resize-pane -D 5
+bind K resize-pane -U 5
+bind L resize-pane -R 5
+
+
+
+# Visual
+# ==============================================
+# tmux supports: black, red, green, yellow, blue,
+# magenta, cyan, white, color0 - color255
+
+# use all 256 colors
+set -g default-terminal "screen-256color"
+
+# change the colors of the status line
+set -g status-fg white
+set -g status-bg black
+
+# change the colors of the window list
+setw -g window-status-fg cyan
+setw -g window-status-bg default
+setw -g window-status-attr dim
+
+setw -g window-status-current-fg white
+setw -g window-status-current-bg red
+setw -g window-status-current-attr bright
+
+# change color of pane border
+set -g pane-border-fg green
+set -g pane-border-bg black
+set -g pane-active-border-fg white
+set -g pane-active-border-bg yellow
+
+# change color of the tmux command line
+set -g message-fg white
+set -g message-bg black
+set -g message-attr bright
+```
+

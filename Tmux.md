@@ -1,11 +1,5 @@
 ## Tmux
 
-### Prefix commands
-```
-<P> d - detach from session
-<P> c - create new window
-```
-
 ### Sessions
 
 Create a new named session
@@ -38,8 +32,24 @@ Killing sessions
 tmux kill-session -t session_name
 ```
 
+
 ### Windows
 New session with named window
 ```shell
 tmux new -s session_session -n window_name
+```
+
+
+### Prefix commands
+```
+<P> d - detach from session
+<P> c - create new window
+<P> , - rename window
+<P> n - next window
+<P> p - previous window
+<P> 1 - jump to window 1
+<P> f - find window by name
+<P> w - select window from list
+<P> & - kill window with confirmation
+
 ```

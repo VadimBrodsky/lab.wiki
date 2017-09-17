@@ -168,5 +168,39 @@ set -g pane-active-border-bg yellow
 set -g message-fg white
 set -g message-bg black
 set -g message-attr bright
+
+# change the contents of the status line
+# utf8 for special characters
+set -g status-utf8 on
+
+# refresh the status line every 60 seconds, default is 15
+set -g status-interval 60
+
+# left side
+set -g status-left-length 40
+set -g status-left "#[fg=green]Session: #S #[fg=yellow]#I #[fg=cyan]#P "
+
+# right side
+# can use any strftime formatting for the date
+set -g status-right "#[fg=cyan]%d %b %R"
+
+# window list
+set -g status-justify centre
 ```
 
+
+### Status Line Variables
+
+```
+#H - hostname of local host
+#h - hostname of local host without the domain name
+#F - current window flag
+#I - current window index
+#P - current pane index
+#S - current session name
+#T - current window title
+#W - current window name
+## - literal #
+#(shell-command) - first line of the shell commands output
+#[attributes] - color or attribute change
+```

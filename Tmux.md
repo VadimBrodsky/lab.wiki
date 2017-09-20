@@ -102,6 +102,10 @@ set -g mouse-select-pane on
 set -g mouse-resize-pane on
 set -g mouse-select-window on
 
+# Monitor activity in other windows
+set -g visual-activity on
+setw -g monitor-activity on
+
 
 # Custom Keybindings
 # ==============================================
@@ -204,3 +208,50 @@ set -g status-justify centre
 #(shell-command) - first line of the shell commands output
 #[attributes] - color or attribute change
 ```
+
+
+### Sample Tmux Script
+
+```
+tmux has-session -t development
+if [ $? != 0 ]
+then
+  # create new development session
+  # create editor window
+  # detach from session
+  tmux new-session -s development -n editor -d
+
+  # open the development folder
+  # C-m is carriage return
+  tmux send-keys -t development 'cd ~/code' C-m
+
+  # open vim in that folder
+  tmux send-keys -t development 'vim' C-m
+
+  # split the window vertically
+  # tmux split-window -v -t development
+  # specify a percentage for the split
+  tmux split-window -v -p 10 -t development
+
+  # change layout to one of built-ins
+  tmux select-layout main-horizontal -t development
+
+  # target window 1 split 2
+  tmux send-keys -t development:1.2 'cd ~/code' C-m
+
+  # create new window
+  tmux new-window -n console -t development
+
+  # cd into the right folder
+  tmux send-keys -t development:2 'cd ~/code' C-m
+
+  # select the first window
+  tmux select-window -t development:1
+
+  # attach
+  tmux attach -t development
+fi
+
+tmux attach -t development
+```
+

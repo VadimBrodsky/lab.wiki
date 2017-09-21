@@ -39,6 +39,37 @@ new-window -n processes "htop"  # initial command for the window
 ```
 
 
+### Copy Mode
+
+```bash
+tmux capture-pane
+tmux show-buffer
+tmux save-buffer buffer.txt
+
+tmux capture-pane && tmux save-buffer buffer.txt
+
+# command mode
+capture-pane; save-buffer buffer.txt
+list-buffers
+choose-buffer
+```
+
+```
+h/j/k/l - cursor movement
+Enter - exit copy mode
+w/b   - jump by words
+f/F   - find forward and back
+C-b   - down one page full
+C-f   - up one page full
+g     - top of buffer history
+G     - bottom of buffer history
+?     - search backward through the buffer
+/     - seach forward through the buffer
+n/N   - jump to next or previous search result
+Space - start copy select, Enter to finish
+```
+
+
 ### Prefix commands
 ```
 # Windows
@@ -62,6 +93,12 @@ new-window -n processes "htop"  # initial command for the window
 
 <P> : - enter command mode
 <P> ? - list of predefined tmux keybindings
+
+# Copy Mode
+<P> [ - enter copy mode
+<P> ] - pase copied text
+<P> = - lists all paste buffers and pastes selected buffer
+<P> : - capture-pane, copies everything that is visible
 ```
 
 
@@ -94,6 +131,9 @@ set -sg escape-time 1
 # Change window numbering
 set -g base-index 1
 setw -g pane-base-index 1
+
+# Set Vim style keybindings for copy mode
+setw -g mode-keys vi
 
 # Enable mouse interaction with tmux
 # setw -g mode-mouse off
@@ -139,7 +179,22 @@ bind J resize-pane -D 5
 bind K resize-pane -U 5
 bind L resize-pane -R 5
 
+# copy mode
+unbind [
+bind Escape copy-mode
+unbind p
+bind p paste-buffer
+bind -t vi-copy 'v' begin-selection
+bind -t vi-copy 'y' copy-selection
 
+# integrate with xclip on linux
+# bind C-c run "tmux save-buffer - | xclip -i -sel clipboard"
+# bind C-v run "tmux set-buffer \"$(xclip -o -sel clipboard)\"; tmux paste-buffer"
+
+# integrate with pbcopy on osx
+# set -g default-command "reattach-to-user-namespace -l /bin/bash"
+# bind C-c run "tmux save-buffer - | reattach-to-user-namespace pbcopy"
+# bind C-v run "tmux set-buffer $(reattach-to-user-namespace pbpaste); tmux paste-buffer"
 
 # Visual
 # ==============================================
@@ -190,6 +245,7 @@ set -g status-right "#[fg=cyan]%d %b %R"
 
 # window list
 set -g status-justify centre
+
 ```
 
 

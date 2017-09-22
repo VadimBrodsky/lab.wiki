@@ -21,6 +21,8 @@
 - [React](React)
 - [Ruby](Ruby)
 - [SQLite](SQLite-3)
+- [Swift](Swift)
+- [Tmux](Tmux)
 - [Ubuntu](Ubuntu)
 - [Vim](Vim)
 

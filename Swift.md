@@ -1,3 +1,49 @@
+## Comments
+```swift
+// single line comment
+
+// Swift comments support landmarks
+// MARK: This is viewable in the jump bar
+// TODO: Do this
+// FIXME: Fix this
+// MARK: - Add a separator above this
+
+//: Single-line delimiter
+```
+
+```swift
+/* A multi line
+   comment, 
+   supports **Markup**
+ */
+ 
+/*: Text on this line is not displayed in rendered markup
+    This does
+ */
+```
+
+```swift
+/// A Quick Help comment
+/// - warning: this function breaks sometimes
+/// - parameter integer: Integer to square
+/// - returns: `integer` squared
+```
+
+```swift
+// declaration attributes
+@available(iOS 10.0, macOS 10.12, *)
+@available(*, introduced: 1.2, deprecated: 3.0, message: "User other")
+```
+
+
+## Logging to Console
+
+```swift
+print("hello, world")
+print(hello, playground, seperator: "_", terminator: "")
+// can still use NSLog(str)
+```
+
 ## Simple Values
 
 - `let` to make a constant
@@ -19,6 +65,10 @@ let widthLabel = label + String(width)
 ```
 
 String interpolation with `\()`
+- `\(#fuction)` - name of the function
+- `\(#file)` - source file
+- `\(#line)` - line of code
+- `\(#column)` - the columns of code
 
 ```swift
 let apples = 3
@@ -42,3 +92,14 @@ Arrays using `[]`, access elements by index  or key in brackets, comma is allowe
 var shoppingList = ["water", "milk", "bread",]
 shoppingList[1] = "juice"
 ```
+
+
+## Data Types
+
+- Value types
+  - Passed by copy
+  - Implemented as structures: Integers, Floating-Points, Booleans, Characters, Strings, Arrays, Dictionaries, Tuples
+  - Implemented as Enumerations: Optionals
+- Reference types
+  - Passed by reference
+  - Classes, Functions & Closures

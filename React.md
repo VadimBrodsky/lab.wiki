@@ -273,3 +273,32 @@ const Header = props => (
   <h1>{props.headerText}</h1>
 );
 ```
+
+
+#### Children Components
+
+Refer to child components in the tree using `this.props.children`.
+
+Can validate children props as a prop type:
+
+```javascript
+static propTypes = {
+  children: PropTypes.oneOf([
+    PropTypes.element,
+    PropTypes.array
+  ])
+}
+```
+
+If children is always wrapped in a single element:
+
+```javascript
+static propTypes = {
+  children: PropTypes.element.isRequired,
+}
+```
+
+Useful methods when working with children:
+- `React.Children.map()` - returns an new array
+- `React.Children.forEach()` - does not return an array
+- `React.Children.toArray()` - converts the children object to a real array

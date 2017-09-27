@@ -146,6 +146,8 @@ export default App;
 
 Props are immutable pieces of data that are passed into child components from parents. Component's state is where data is held, local to a component. Typically when the component's state changes the component needs to be re-rendered. State is private to the component and mutable.
 
+Component props can be thought as arguments while state as instance variables to an object.
+
 Props are the input to the components, any JavaScript object can be passed through props.
 
 ```javascript
@@ -249,3 +251,25 @@ class CharMessage extends React.Component {
 ### State
 
 Components that hold local-mutable data are stateful components.
+
+Components should have own state when they have UI states which:
+1. cannot be fetched from outside or
+2. cannot be passed into the component
+
+The only information we should ever put in state are values that are not computed and do not have need to be synced across the app.
+
+
+#### Stateless Components
+
+Lightweight components that do not need any special handling around the component. Only need the `render()` method, no need to reference `this`.
+
+These components are just functions that do not have a backing instance and do not extend `ReactElement`. They cannot contain state and do not get called with the normal component lifecycle methods. The pattern is to isolate state into a few parent components while using stateless components as much as possible. Passing the arguments down as props from the parent component.
+
+
+React allows the use of `propTypes` and `defaultProps` on stateless components.
+
+```javascript
+const Header = props => (
+  <h1>{props.headerText}</h1>
+);
+```

@@ -148,7 +148,7 @@ Props are immutable pieces of data that are passed into child components from pa
 
 Component props can be thought as arguments while state as instance variables to an object.
 
-Props are the input to the components, any JavaScript object can be passed through props.
+Props are the input to the components, any JavaScript object can be passed through props. While the outputs will be used by any event handlers passed into the component.
 
 ```javascript
 <div>

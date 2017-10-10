@@ -302,3 +302,13 @@ Useful methods when working with children:
 - `React.Children.map()` - returns an new array
 - `React.Children.forEach()` - does not return an array
 - `React.Children.toArray()` - converts the children object to a real array
+
+
+### Redux
+
+- All of the application's data is in a single data structure called the state which is held in the store.
+- App reads the state from the store store, `store.getState()`.
+- State is never mutated directly outside of the store.
+- Views emit action that describe what happened, `store.dispatch(action)`.
+- New state is created by combining the old state and the action by a function called the reducer. Taking current state and an action, returns new state.
+- Reducer functions must be pure functions.

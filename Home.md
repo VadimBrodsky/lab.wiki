@@ -4,7 +4,6 @@
 - [Bash](Bash)
 - [Clojure](Clojure)
 - [CoffeeScript](CoffeeScript)
-- [Design Patterns](Design-patterns)
 - [Docker](Docker)
 - [Elm](Elm)
 - [Emacs and Spacemacs](Emacs-&-Spacemacs)

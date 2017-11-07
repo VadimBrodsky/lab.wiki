@@ -7,92 +7,26 @@
 - Documented
 
 
-### Callback Pattern
+### The Strategy Pattern
 
-```javascript
-function doSomething(callback) {
-  // do something
-  callback(param);
-}
-```
-
-Can optionally pass the callback object:
-
-```javascript
-function findNodes(callback, callbackObj) {
-  if (typeof callback === 'function') {
-    callback.call(callbackObj, found);
-  }
-  // or if callback is a string
-  if (typeof callback === 'string') {
-    callback = callbackObj[callback];
-    callback.call(callbackObj, found);
-  }
-}
-```
+Defines a family of algorithms, encapsulates each one, and makes them interchangeable. Strategy lets the algorithm vary independently from clients that use it.
 
 
-### Closure Pattern
+## Wisdom
 
-```javascript
-function counter() {
-  let count = 0;
-  // closes over the parent function
-  return () => count =+ 1
-}
-```
+> Identify the aspects of your application that vary and separate them from what stays the same
 
+> Take what varies and "encapsulate" it so it won't affect the rest of your code. The result? Fewer consequences from code changes and more flexibility in your systems!
 
-### Lazy Function Definition Pattern
+> Program to an interface, not an implementation.
 
-```javascript
-let scareMe = () => {
-  console.log('Boo!');
-  scareMe = () => console.log('Double boo!');
-};
-```
+> Exploit polymorphism by programming to a supertype so that the actual runtime object isn't locked into the code.
+
+> Favor composition over inheritance.
 
 
-### Self Invoking Function Pattern
+### Resources
 
-```javascript
-(() => console.log('do it'))();
-
-// pass parameters into an IIFE
-((global) => console.log(`do it in ${global}`))(window);
-```
-
-
-### Self Invoking Object Pattern
-
-```javascript
-({
-  something: 'something',
-  init() {
-    console.log('this is like an IIFE, but worse');
-    return this;
-  }
-}.init());
-```
-
-### Load Time Branching Pattern
-
-```javascript
-const utils = {
-  addListener: null,
-  removeListener: null,
-};
-
-if (window.addEventListener) {
-  utils.addListener = (el, type, fn) => el.addEventListener(type, fn, false);
-  utils.removeListener = (el, type, fn) => el.removeListener(type, fn, false);
-} else if (document.attachEvent) {
-  utils.addListener = (el, type, fn) => el.attachEvent('on' + type, fn);
-  utils.removeListener = (el, type, fn) => el.detachEvent('on' + type, fn);
-} else {
-  utils.addListener = (el, type, fn) => el['on' + type] = fn;
-  utils.removeListener = (el, type, fn) => el['on' + type] = null;
-}
-```
-
-
+- [Design Patterns: Elements of Reusable Object-Oriented Software](https://www.amazon.ca/Design-Patterns-Elements-Reusable-Object-Oriented/dp/0201633612/ref=sr_1_1?ie=UTF8&qid=1510052348&sr=8-1&keywords=Design+Patterns%3A+Elements+of+Reusable+Object-Oriented+Software)
+- [Design Patterns Explained: A New Perspective on Object-Oriented Design ](https://www.amazon.ca/Design-Patterns-Explained-Perspective-Object-Oriented/dp/0321247140/ref=pd_sim_14_77?_encoding=UTF8&psc=1&refRID=N0YAJJBXFEV9TSNG90VY)
+- [Software Architecture in Practice](https://www.amazon.ca/Software-Architecture-Practice-3rd-Bass/dp/0321815734/ref=sr_1_1?s=books&ie=UTF8&qid=1510052511&sr=1-1&keywords=Software+Architecture+in+Practice)

@@ -1,4 +1,6 @@
-### Callback Pattern
+## Function Patters
+
+### Callback - API Pattern
 
 ```javascript
 function doSomething(callback) {
@@ -34,7 +36,7 @@ function counter() {
 ```
 
 
-### Lazy Function Definition Pattern
+### Lazy Function Definition - Performance Pattern
 
 ```javascript
 let scareMe = () => {
@@ -44,7 +46,7 @@ let scareMe = () => {
 ```
 
 
-### Self Invoking Function Pattern
+### Self Invoking Function - Initialization Pattern
 
 ```javascript
 (() => console.log('do it'))();
@@ -54,7 +56,7 @@ let scareMe = () => {
 ```
 
 
-### Self Invoking Object Pattern
+### Self Invoking Object - Initialization Pattern
 
 ```javascript
 ({
@@ -66,7 +68,8 @@ let scareMe = () => {
 }.init());
 ```
 
-### Load Time Branching Pattern
+
+### Load Time Branching - Initialization Pattern
 
 ```javascript
 const utils = {
@@ -84,5 +87,67 @@ if (window.addEventListener) {
   utils.addListener = (el, type, fn) => el['on' + type] = fn;
   utils.removeListener = (el, type, fn) => el['on' + type] = null;
 }
+```
+
+### Function Properties - Memoization - Performance Pattern
+
+```javascript
+const myFunc = param => {
+  if (!myFunc.cache[param]) {
+    let result = {};
+    // expensive operation
+    myFunc.cache[param] = result;
+  }
+  return myFunc.cache[param];
+}
+// assumes the param is single and primitive
+// more complex inputs would need to be serialized
+// const cacheKey = JSON.stringify(Array.prototype.slice.call(arguments));
+myFunc.cache = {};
+```
+
+
+### Configuration Object - API Pattern
+
+```javascript
+const myFunc = ({ first, last, dob, gender, address }) => {
+  // pass a configuration object instead of a list of parameters
+}
+```
+
+
+### Partial Function Application - Curry - API Pattern
+
+```javascript
+const add = (x, y) => {
+  if (typeof y === 'undefined') { // partial
+    return newY => x + newY;
+  }
+  return x + y; // full
+}
+```
+
+More generic curry
+
+```javascript
+function curry() {
+  const slice = Array.prototype.slice;
+  const storedArgs = slice.call(arguments, 1);
+  return function() {
+    const newArgs = slice.call(arguments);
+    const args = storedArgs.concat(newArgs);
+    return fn.apply(null args);
+  }
+};
+```
+
+ES2015 curry
+
+```javascript
+const curry = (fn, ...first) => {
+  return (...second) => {
+    return fn(...first, ...second);
+  };
+};
 ```
 

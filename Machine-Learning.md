@@ -1,3 +1,30 @@
+## Definition of Machine Learning
+
+Older informal definition:
+
+> Machine Learning: A Field of study that gives computers the ability to learn without being explicitly programmed.
+Arthur Samuel (1959)
+
+
+Modern definition:
+
+> Well-posed Learning Problem: A computer program is said to _learn_ from experience E with respect to some task T and some performance P, if its performance on T, as measured by P, improves with experience E.
+Tom Mitchell (1998)
+
+Example: playing checkers:
+- E = the experience of playing many games of checkers
+- T = the task of playing checkers.
+- P = the probability that the program will win the next game.
+
+
+## Types of Machine Learning Algorithms:
+- Supervised learning - teach the computer to do something
+- Unsupervised learning - let the computer to learn by itself
+- Reinforcement learning
+- Recommender systems
+
+
+
 ### Resources
 
 - [Deep Learning](https://www.deeplearning.ai/)
@@ -5,4 +32,4 @@
 - [Mahine Learning Nano Degree](https://www.udacity.com/course/machine-learning-engineer-nanodegree--nd009)
 - [Super Harsh Guide to Machine Learnig](https://www.reddit.com/r/MachineLearning/comments/5z8110/d_a_super_harsh_guide_to_machine_learning/)
 - [Open AI Gym](https://github.com/openai/gym)
-- 
+- [Octave Docker Image](https://hub.docker.com/r/compdatasci/octave-desktop/)

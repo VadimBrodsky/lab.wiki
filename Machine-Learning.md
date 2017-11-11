@@ -37,7 +37,11 @@ Supervised learning problems categories:
 
 ## Unsupervised Learning - no right answers or labels given
 
-- Clustering
+Unsupervised learning approaches problems with little or no idea what our results should look like. Derive structure from data where not necessarily know the effect of the variables. No feedback based on the prediction results.
+
+- *Clustering*: Derive structure that the data based on relationships among the variables in the data. Finds a way to automatically create group that are somehow similar or related by different variable.
+- *Non-clustering*: The "Cocktail Party Algorithm", find structure in a chaotic environment. (i.e. identifying individual voices and music from a mesh of sounds).
+
 
 
 ### Resources

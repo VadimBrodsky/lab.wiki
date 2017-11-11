@@ -24,6 +24,21 @@ Example: playing checkers:
 - Recommender systems
 
 
+## Supervised Learning - right answers given
+
+In supervised learning, we are given a data set and already know what our correct output should look like, having the idea that there is a relationship between the input and the output.
+
+Can scale up to infinite number of input features or properties.
+
+Supervised learning problems categories:
+- *Regression problem*: trying to predict results within a continuous output (price), map input variables to some continuous function.
+- *Classification problem*: trying to predict results in a discrete output (0 or 1). map input variables into discrete categories.
+
+
+## Unsupervised Learning - no right answers or labels given
+
+- Clustering
+
 
 ### Resources
 

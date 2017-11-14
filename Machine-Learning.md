@@ -79,6 +79,8 @@ Measure the accuracy of the hypothesis function. This takes an average differenc
 J(\theta_0, \theta_1) = \dfrac {1}{2m} \displaystyle \sum _{i=1}^m \left ( \hat{y}_{i}- y_{i} \right)^2 = \dfrac {1}{2m} \displaystyle \sum _{i=1}^m \left (h_\theta (x_{i}) - y_{i} \right)^2
 ```
 
+![cost funcion](http://chart.apis.google.com/chart?cht=tx&chl=J(%5Ctheta_0%2C%20%5Ctheta_1)%20%3D%20%5Cdfrac%20%7B1%7D%7B2m%7D%20%5Cdisplaystyle%20%5Csum%20_%7Bi%3D1%7D%5Em%20%5Cleft%20(%20%5Chat%7By%7D_%7Bi%7D-%20y_%7Bi%7D%20%5Cright)%5E2%20%3D%20%5Cdfrac%20%7B1%7D%7B2m%7D%20%5Cdisplaystyle%20%5Csum%20_%7Bi%3D1%7D%5Em%20%5Cleft%20(h_%5Ctheta%20(x_%7Bi%7D)%20-%20y_%7Bi%7D%20%5Cright)%5E2%0A)
+
 - it is `{1}\over{2}\bar{x}` where `\bar{x}` is the mean of the squares of `h_\theta(x_i) - y_i`
 - or the difference between the predicted value and the actual value
 
@@ -93,3 +95,4 @@ J(\theta_0, \theta_1) = \dfrac {1}{2m} \displaystyle \sum _{i=1}^m \left ( \hat{
 - [Open AI Gym](https://github.com/openai/gym)
 - [Octave Docker Image](https://hub.docker.com/r/compdatasci/octave-desktop/)
 - [Tex functions](https://khan.github.io/KaTeX/function-support.html#annotation)
+- [Tex Formula Editor](http://atomurl.net/math/)

@@ -43,6 +43,46 @@ Unsupervised learning approaches problems with little or no idea what our result
 - *Non-clustering*: The "Cocktail Party Algorithm", find structure in a chaotic environment. (i.e. identifying individual voices and music from a mesh of sounds).
 
 
+## Model Representation - Linear regression with one variable
+
+Description of a supervised learning problem more, given a training set, to learn a function h : X → Y so that h(x) is a “good” predictor for the corresponding value of y.
+
+Notation:
+- *m* - number of training examples, training set
+- *x*'s' - input variable / feature
+- *y*'s' - output variable / feature
+- *x,y*  - one training set example
+- *x^(i),y^(i)* - ith training example
+
+Training Set => 
+ |> Learning Algorithm, x
+ |> h (hypothesis function)
+ |> Estimated value of y
+ 
+h maps from x's to y's
+
+#### Linear regression with one variable x
+Also called univariate linear regression
+
+Choose `/theta_0`, `/theta_1` so that `h_/theta(x)` is close to `y` for our training set `(x,y)`
+
+```tex
+h_\theta = \theta_0 + \theta_1x
+```
+
+#### Cost function
+Also called squared error function
+
+Measure the accuracy of the hypothesis function. This takes an average difference of all the results of the hypothesis with inputs from x's and the actual output y's.
+
+```tex
+J(\theta_0, \theta_1) = \dfrac {1}{2m} \displaystyle \sum _{i=1}^m \left ( \hat{y}_{i}- y_{i} \right)^2 = \dfrac {1}{2m} \displaystyle \sum _{i=1}^m \left (h_\theta (x_{i}) - y_{i} \right)^2
+```
+
+- it is `{1}\over{2}\bar{x}` where `\bar{x}` is the mean of the squares of `h_\theta(x_i) - y_i`
+- or the difference between the predicted value and the actual value
+
+
 
 ### Resources
 
@@ -52,3 +92,4 @@ Unsupervised learning approaches problems with little or no idea what our result
 - [Super Harsh Guide to Machine Learnig](https://www.reddit.com/r/MachineLearning/comments/5z8110/d_a_super_harsh_guide_to_machine_learning/)
 - [Open AI Gym](https://github.com/openai/gym)
 - [Octave Docker Image](https://hub.docker.com/r/compdatasci/octave-desktop/)
+- [Tex functions](https://khan.github.io/KaTeX/function-support.html#annotation)

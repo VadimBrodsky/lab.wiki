@@ -66,7 +66,7 @@ Also called univariate linear regression
 
 Choose `/theta_0`, `/theta_1` so that `h_/theta(x)` is close to `y` for our training set `(x,y)`
 
-![linear regression function](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1x)
+![hypothesis function](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1x)
 
 ```tex
 h_\theta = \theta_0 + \theta_1x
@@ -84,6 +84,8 @@ J(\theta_0, \theta_1) = \frac {1}{2m} \displaystyle \sum _{i=1}^m \left ( \hat{y
 ```
 - it is `{1}\over{2}\bar{x}` where `\bar{x}` is the mean of the squares of `h_\theta(x_i) - y_i`
 - or the difference between the predicted value and the actual value
+
+The objective is to get the best possible line. The best possible line is the average squared vertical distances of the scattered points from the line will be the least. Ideally, the line should pass through all the points of our training data set. Value of `J(\theta_0, \theta_1)` will be 0. Try to minimize the cost function.
 
 
 

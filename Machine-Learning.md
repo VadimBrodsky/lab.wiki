@@ -88,6 +88,29 @@ J(\theta_0, \theta_1) = \frac {1}{2m} \displaystyle \sum _{i=1}^m \left ( \hat{y
 The objective is to get the best possible line. The best possible line is the average squared vertical distances of the scattered points from the line will be the least. Ideally, the line should pass through all the points of our training data set. Value of `J(\theta_0, \theta_1)` will be 0. Try to minimize the cost function.
 
 
+### Gradient Descent
+Used to estimate the parameters in the hypothesis function. To minimize the cost function with any number of input variables.
+
+The way we do this is by taking the derivative (the tangential line to a function) of our cost function. The slope of the tangent is the derivative at that point and it will give us a direction to move towards. We make steps down the cost function in the direction with the steepest descent. The size of each step is determined by the parameter `α`, which is called the learning rate.
+
+The direction in which the step is taken is determined by the partial derivative of `J(\theta_0, \theta_1)`. Depending on where one starts on the graph, one could end up at different points
+
+The gradient descent algorithm is repeated repeat until convergence:
+
+![gradient descent](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta_j%20%3A%3D%20%5Ctheta_j%20-%20%5Calpha%20%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20%5Ctheta_j%7D%20J(%5Ctheta_0%2C%20%5Ctheta_1))
+
+```tex
+\theta_j := \theta_j - \alpha \frac{\partial}{\partial \theta_j} J(\theta_0, \theta_1)
+```
+
+- `j=0,1` represents the feature index number.
+- At each iteration `j`, one should simultaneously update the parameters `\theta_1, \theta_2...\theta_n`. 
+- Updating a specific parameter prior to calculating another one on the `j^{(th)}` iteration would yield to a wrong implementation.
+- Should adjust our parameter `/alpha` to ensure that the gradient descent algorithm converges in a reasonable time. Failure to converge or too much time to obtain the minimum value imply that our step size is wrong.
+- Gradient descent can converge to a local minimum, even with the learning rate `/alpha` fixed.
+- As we approach a local minimum, gradient descent will automatically takes smaller steps. So no need to decrease `/alpha` over time.
+
+
 
 ### Resources
 

@@ -126,6 +126,52 @@ Repeat until convergence:
 ```
 While gradient descent can be susceptible to local minima in general, the optimization problem we have posed here for linear regression has only one global, and no other local, optima; thus gradient descent always converges (assuming the learning rate α is not too large) to the global minimum.
 
+
+## Matrices and Vectors
+
+- Matrices are two dimensional arrays.
+- If a matrix had 4 rows and 3 columns, its a 4 x 3 matrix.
+- Vector is a matrix with one column and many rows, vectors are a subset of matrices.
+
+
+### Notation
+- `A_{ij}`  refers to the element in the ith row and jth column of matrix A.
+- A vector with 'n' rows is referred to as an 'n'-dimensional vector.
+- `v_i` refers to the element in the ith row of the vector.
+- Matrices can be 1-indexed, or like in some programming languages, 0-indexed.
+- Matrices are usually denoted by uppercase names while vectors are lowercase.
+- "Scalar" means that an object is a single value, not a vector or matrix.
+- `\mathbb{R}` refers to the set of scalar real numbers.
+- `\mathbb{R^n}` refers to the set of n-dimensional vectors of real numbers.
+
+
+### Addition and Scalar Multiplication
+- Addition and subtraction are element-wise, so you simply add or subtract each corresponding element.
+- To add or subtract two matrices, their dimensions must be the same.
+- In scalar multiplication, we simply multiply every element by the scalar value.
+- In scalar division, we simply divide every element by the scalar value.
+
+### Matrix Vector Multiplication
+- We map the column of the vector onto each row of the matrix, multiplying each element and summing the result.
+- The result is a vector. The number of columns of the matrix must equal the number of rows of the vector.
+- An m x n matrix multiplied by an n x 1 vector results in an m x 1 vector.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### Resources
 
 - [Deep Learning](https://www.deeplearning.ai/)

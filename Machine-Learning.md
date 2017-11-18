@@ -111,6 +111,20 @@ The gradient descent algorithm is repeated repeat until convergence:
 - As we approach a local minimum, gradient descent will automatically takes smaller steps. So no need to decrease `/alpha` over time.
 
 
+### "Batch" Gradient Descent
+- Combining gradient descent and linear regression.
+- "Batch": Each step of gradient descent uses all the training examples.
+
+Repeat until convergence:
+
+![theta_0](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta_0%20%3A%3D%20%5Ctheta_0%20-%20%5Calpha%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum%5Climits_%7Bi%3D1%7D%5E%7Bm%7D(h_%5Ctheta(x_%7Bi%7D)%20-%20y_%7Bi%7D)%20)
+
+![theta_1](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta_1%20%3A%3D%20%5Ctheta_1%20-%20%5Calpha%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum%5Climits_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft((h_%5Ctheta(x_%7Bi%7D)%20-%20y_%7Bi%7D)%20x_%7Bi%7D%5Cright)%20)
+
+```tex
+\begin{align*} \text{repeat until convergence: } \lbrace & \newline \theta_0 := & \theta_0 - \alpha \frac{1}{m} \sum\limits_{i=1}^{m}(h_\theta(x_{i}) - y_{i}) \newline \theta_1 := & \theta_1 - \alpha \frac{1}{m} \sum\limits_{i=1}^{m}\left((h_\theta(x_{i}) - y_{i}) x_{i}\right) \newline \rbrace& \end{align*}
+```
+While gradient descent can be susceptible to local minima in general, the optimization problem we have posed here for linear regression has only one global, and no other local, optima; thus gradient descent always converges (assuming the learning rate α is not too large) to the global minimum.
 
 ### Resources
 

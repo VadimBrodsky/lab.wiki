@@ -156,6 +156,44 @@ While gradient descent can be susceptible to local minima in general, the optimi
 - The result is a vector. The number of columns of the matrix must equal the number of rows of the vector.
 - An m x n matrix multiplied by an n x 1 vector results in an m x 1 vector.
 
+### Matrix Matrix Multiplication
+- We multiply two matrices by breaking it into several vector multiplications and concatenating the result.
+- an m x n matrix multiplied by an n x o matrix results in an m x o matrix.
+- To multiply two matrices, the number of columns of the first matrix must equal the number of rows of the second matrix.
+- 
+```tex
+\begin{bmatrix} a & b \newline c & d \newline e & f \end{bmatrix} *\begin{bmatrix} w & x \newline y & z \newline \end{bmatrix} =\begin{bmatrix} a*w + b*y & a*x + b*z \newline c*w + d*y & c*x + d*z \newline e*w + f*y & e*x + f*z\end{bmatrix}
+```
+
+### Matrix Multiplication Properties
+- Matrices are not commutative: `A * B !== B * A`
+- Matrices are associative: `( A * B ) * C =  A * ( B * C )`
+- The identity matrix: when multiplied by any matrix of the same dimensions, results in the original matrix.
+- It's just like multiplying numbers by 1. The identity matrix simply has 1's on the diagonal and 0's elsewhere.
+- When multiplying the identity matrix after some matrix (A∗I), the square identity matrix's dimension should match the other matrix's columns.
+- When multiplying the identity matrix before some other matrix (I∗A), the square identity matrix's dimension should match the other matrix's rows.
+
+```tex
+\begin{bmatrix} 1 & 0 & 0 \newline 0 & 1 & 0 \newline 0 & 0 & 1 \newline \end{bmatrix}
+```
+
+
+### Inverse and Transpose
+- The inverse of a matrix A is denoted `A^{-1}`. Multiplying by the inverse results in the identity matrix.
+- A non square matrix does not have an inverse matrix.
+- We can compute inverses of matrices in octave with the `pinv(A)` function and in Matlab with the `inv(A)` function.
+- Matrices that don't have an inverse are singular or degenerate.
+- The transposition of a matrix is like rotating the matrix 90° in clockwise direction and then reversing it.
+- We can compute transposition of matrices in matlab with the `transpose(A)` function or `A'`.
+
+```tex
+A_{ij} = A^T_{ji}
+```
+
+
+
+
+
 
 
 

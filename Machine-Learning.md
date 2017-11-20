@@ -177,7 +177,6 @@ While gradient descent can be susceptible to local minima in general, the optimi
 \begin{bmatrix} 1 & 0 & 0 \newline 0 & 1 & 0 \newline 0 & 0 & 1 \newline \end{bmatrix}
 ```
 
-
 ### Inverse and Transpose
 - The inverse of a matrix A is denoted `A^{-1}`. Multiplying by the inverse results in the identity matrix.
 - A non square matrix does not have an inverse matrix.
@@ -190,24 +189,62 @@ While gradient descent can be susceptible to local minima in general, the optimi
 A_{ij} = A^T_{ji}
 ```
 
+## Multivariate Linear Regression
+Linear regression with multiple variables is also known as "multivariate linear regression".
+
+Notation for equations where we can have any number of input variables:
+- `x^{(i)_j}` - value of feature `j` in the `i`'th training example
+- `x^{(i)}` - the input (features) of the `i`'th training example
+- `m` - the number of training examples
+- `n` - the number of features
+
+The multivariable form of the hypothesis function accommodating these multiple features is as follows:
+
+![multivariable hypothesis](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta%20(x)%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1%20x_1%20%2B%20%5Ctheta_2%20x_2%20%2B%20%5Ctheta_3%20x_3%20%2B%20%5Ccdots%20%2B%20%5Ctheta_n%20x_n)
+
+```
+h_\theta (x) = \theta_0 + \theta_1 x_1 + \theta_2 x_2 + \theta_3 x_3 + \cdots + \theta_n x_n
+```
+
+Using the definition of matrix multiplication, the multivariable hypothesis function can be concisely represented as a vector. This is a vectorization of the hypothesis function for one training example
+
+![vectorization of hypothesis](http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7Dh_%5Ctheta(x)%20%3D%5Cbegin%7Bbmatrix%7D%5Ctheta_0%20%5Chspace%7B2em%7D%20%5Ctheta_1%20%5Chspace%7B2em%7D%20...%20%5Chspace%7B2em%7D%20%5Ctheta_n%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7Dx_0%20%5Cnewline%20x_1%20%5Cnewline%20%5Cvdots%20%5Cnewline%20x_n%5Cend%7Bbmatrix%7D%3D%20%5Ctheta%5ET%20x%5Cend%7Balign*%7D)
+
+```
+\begin{align*}h_\theta(x) =\begin{bmatrix}\theta_0 \hspace{2em} \theta_1 \hspace{2em} ... \hspace{2em} \theta_n\end{bmatrix}\begin{bmatrix}x_0 \newline x_1 \newline \vdots \newline x_n\end{bmatrix}= \theta^T x\end{align*}
+```
+
+http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7Dh_%5Ctheta(x)%20%3D%5Cbegin%7Bbmatrix%7D%5Ctheta_0%20%5Chspace%7B2em%7D%20%5Ctheta_1%20%5Chspace%7B2em%7D%20...%20%5Chspace%7B2em%7D%20%5Ctheta_n%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7Dx_0%20%5Cnewline%20x_1%20%5Cnewline%20%5Cvdots%20%5Cnewline%20x_n%5Cend%7Bbmatrix%7D%3D%20%5Ctheta%5ET%20x%5Cend%7Balign*%7D
+
+For convenience reasons we assume `x_{0}^{(i)} =1 \text{ for } (i\in { 1,\dots, m } )`. This allows us to do matrix operations with theta and x. Hence making the two vectors 'θ' and x(i) match each other element-wise, (that is, have the same number of elements: n+1).]
 
 
+### Gradient Descent For Multiple Variables
+
+The gradient descent equation itself is generally the same form; we just have to repeat it for our 'n' features:
+
+Repeat until convergence {
+
+![theta0](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta_0%20%3A%3D%20%5Ctheta_0%20-%20%5Calpha%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum%5Climits_%7Bi%3D1%7D%5E%7Bm%7D%20(h_%5Ctheta(x%5E%7B(i)%7D)%20-%20y%5E%7B(i)%7D)%20%5Ccdot%20x_0%5E%7B(i)%7D)
+
+![theta1](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta_1%20%3A%3D%20%5Ctheta_1%20-%20%5Calpha%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum%5Climits_%7Bi%3D1%7D%5E%7Bm%7D%20(h_%5Ctheta(x%5E%7B(i)%7D)%20-%20y%5E%7B(i)%7D)%20%5Ccdot%20x_1%5E%7B(i)%7D%20)
+
+![theta2](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta_2%20%3A%3D%20%5Ctheta_2%20-%20%5Calpha%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum%5Climits_%7Bi%3D1%7D%5E%7Bm%7D%20%0A%0A(h_%5Ctheta(x%5E%7B(i)%7D)%20-%20y%5E%7B(i)%7D)%20%5Ccdot%20x_2%5E%7B(i)%7D%20)
+
+}
 
 
+```tex
+\begin{align*} & \text{repeat until convergence:} \; \lbrace \newline \; & \theta_0 := \theta_0 - \alpha \frac{1}{m} \sum\limits_{i=1}^{m} (h_\theta(x^{(i)}) - y^{(i)}) \cdot x_0^{(i)}\newline \; & \theta_1 := \theta_1 - \alpha \frac{1}{m} \sum\limits_{i=1}^{m} (h_\theta(x^{(i)}) - y^{(i)}) \cdot x_1^{(i)} \newline \; & \theta_2 := \theta_2 - \alpha \frac{1}{m} \sum\limits_{i=1}^{m} (h_\theta(x^{(i)}) - y^{(i)}) \cdot x_2^{(i)} \newline & \cdots \newline \rbrace \end{align*}
+```
 
+In other words:
 
+![gradient descent for multiple variables](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta_j%20%3A%3D%20%5Ctheta_j%20-%20%5Calpha%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum%5Climits_%7Bi%3D1%7D%5E%7Bm%7D%20(h_%5Ctheta(x%5E%7B(i)%7D)%20-%20y%5E%7B(i)%7D)%20%5Ccdot%20x_j%5E%7B(i)%7D%20%5C%3B%20%20%20%20%5Ctext%7Bfor%20j%20%3A%3D%200...n%7D)
 
-
-
-
-
-
-
-
-
-
-
-
+```tex
+\begin{align*}& \text{repeat until convergence:} \; \lbrace \newline \; & \theta_j := \theta_j - \alpha \frac{1}{m} \sum\limits_{i=1}^{m} (h_\theta(x^{(i)}) - y^{(i)}) \cdot x_j^{(i)} \; & \text{for j := 0...n}\newline \rbrace\end{align*}
+```
 
 
 ### Resources

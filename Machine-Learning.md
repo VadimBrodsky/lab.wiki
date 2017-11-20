@@ -210,11 +210,11 @@ Using the definition of matrix multiplication, the multivariable hypothesis func
 
 ![vectorization of hypothesis](http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7Dh_%5Ctheta(x)%20%3D%5Cbegin%7Bbmatrix%7D%5Ctheta_0%20%5Chspace%7B2em%7D%20%5Ctheta_1%20%5Chspace%7B2em%7D%20...%20%5Chspace%7B2em%7D%20%5Ctheta_n%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7Dx_0%20%5Cnewline%20x_1%20%5Cnewline%20%5Cvdots%20%5Cnewline%20x_n%5Cend%7Bbmatrix%7D%3D%20%5Ctheta%5ET%20x%5Cend%7Balign*%7D)
 
-```
+```tex
 \begin{align*}h_\theta(x) =\begin{bmatrix}\theta_0 \hspace{2em} \theta_1 \hspace{2em} ... \hspace{2em} \theta_n\end{bmatrix}\begin{bmatrix}x_0 \newline x_1 \newline \vdots \newline x_n\end{bmatrix}= \theta^T x\end{align*}
 ```
 
-!http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7Dh_%5Ctheta(x)%20%3D%5Cbegin%7Bbmatrix%7D%5Ctheta_0%20%5Chspace%7B2em%7D%20%5Ctheta_1%20%5Chspace%7B2em%7D%20...%20%5Chspace%7B2em%7D%20%5Ctheta_n%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7Dx_0%20%5Cnewline%20x_1%20%5Cnewline%20%5Cvdots%20%5Cnewline%20x_n%5Cend%7Bbmatrix%7D%3D%20%5Cthta%5ET%20x%5Cend%7Balign*%7D
+![](http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7Dh_%5Ctheta(x)%20%3D%5Cbegin%7Bbmatrix%7D%5Ctheta_0%20%5Chspace%7B2em%7D%20%5Ctheta_1%20%5Chspace%7B2em%7D%20...%20%5Chspace%7B2em%7D%20%5Ctheta_n%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7Dx_0%20%5Cnewline%20x_1%20%5Cnewline%20%5Cvdots%20%5Cnewline%20x_n%5Cend%7Bbmatrix%7D%3D%20%5Cthta%5ET%20x%5Cend%7Balign*%7D)
 
 For convenience reasons we assume `x_{0}^{(i)} =1 \text{ for } (i\in { 1,\dots, m } )`. This allows us to do matrix operations with theta and x. Hence making the two vectors 'θ' and x(i) match each other element-wise, (that is, have the same number of elements: n+1).]
 

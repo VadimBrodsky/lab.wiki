@@ -263,6 +263,18 @@ The way to prevent this is to modify the ranges of our input variables so that t
 Where `μi `is the average of all the values for feature `(i)` and `si `is the range of values (max - min), or `si `is the standard deviation.
 
 
+### Learning Rate
+- *Debugging gradient descent*. Make a plot with number of iterations on the x-axis.
+- Plot the cost function, `J(θ)` over the number of iterations of gradient descent. If `J(θ)` ever increases, you probably need to decrease `α`.
+- *Automatic convergence test*. Declare convergence if `J(θ)` decreases by less than `E` in one iteration, where `E` is some small value such as `10^−3`. In practice it's difficult to choose this threshold value.
+- It was proved that if learning rate `α` is sufficiently small, then `J(θ)` will decrease on every iteration.
+- If `α` is too small: slow convergence.
+- If `α` is too large: ￼may not decrease on every iteration and thus may not converge.
+
+
+
+
+
 ### Resources
 
 - [Deep Learning](https://www.deeplearning.ai/)

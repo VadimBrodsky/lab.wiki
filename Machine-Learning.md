@@ -214,7 +214,7 @@ Using the definition of matrix multiplication, the multivariable hypothesis func
 \begin{align*}h_\theta(x) =\begin{bmatrix}\theta_0 \hspace{2em} \theta_1 \hspace{2em} ... \hspace{2em} \theta_n\end{bmatrix}\begin{bmatrix}x_0 \newline x_1 \newline \vdots \newline x_n\end{bmatrix}= \theta^T x\end{align*}
 ```
 
-http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7Dh_%5Ctheta(x)%20%3D%5Cbegin%7Bbmatrix%7D%5Ctheta_0%20%5Chspace%7B2em%7D%20%5Ctheta_1%20%5Chspace%7B2em%7D%20...%20%5Chspace%7B2em%7D%20%5Ctheta_n%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7Dx_0%20%5Cnewline%20x_1%20%5Cnewline%20%5Cvdots%20%5Cnewline%20x_n%5Cend%7Bbmatrix%7D%3D%20%5Ctheta%5ET%20x%5Cend%7Balign*%7D
+!http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7Dh_%5Ctheta(x)%20%3D%5Cbegin%7Bbmatrix%7D%5Ctheta_0%20%5Chspace%7B2em%7D%20%5Ctheta_1%20%5Chspace%7B2em%7D%20...%20%5Chspace%7B2em%7D%20%5Ctheta_n%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7Dx_0%20%5Cnewline%20x_1%20%5Cnewline%20%5Cvdots%20%5Cnewline%20x_n%5Cend%7Bbmatrix%7D%3D%20%5Cthta%5ET%20x%5Cend%7Balign*%7D
 
 For convenience reasons we assume `x_{0}^{(i)} =1 \text{ for } (i\in { 1,\dots, m } )`. This allows us to do matrix operations with theta and x. Hence making the two vectors 'θ' and x(i) match each other element-wise, (that is, have the same number of elements: n+1).]
 
@@ -245,6 +245,24 @@ In other words:
 ```tex
 \begin{align*}& \text{repeat until convergence:} \; \lbrace \newline \; & \theta_j := \theta_j - \alpha \frac{1}{m} \sum\limits_{i=1}^{m} (h_\theta(x^{(i)}) - y^{(i)}) \cdot x_j^{(i)} \; & \text{for j := 0...n}\newline \rbrace\end{align*}
 ```
+
+### Feature Scaling
+Speed up gradient descent by normalizing each input value to roughly the same range. This is because `θ` will descend quickly on small ranges and slowly on large ranges, oscillate inefficiently down to the optimum when the variables are very uneven.
+
+The way to prevent this is to modify the ranges of our input variables so that they are all roughly the same:
+`-1 <= x_{(i)} <= 1` or `-0.5 <= x_{(i)} <= 0.5`
+
+
+- Feature scaling involves dividing the input values by the range (i.e. the maximum value minus the minimum value) of the input variable, resulting in a new range of just 1.
+- Mean normalization involves subtracting the average value for an input variable from the values for that input variable resulting in a new average value for the input variable of just zero. 
+
+![feature scailing](http://chart.apis.google.com/chart?cht=tx&chl=x_i%20%3A%3D%20%5Cfrac%7Bx_i%20-%20%5Cmu_i%7D%7Bs_i%7D)
+
+```tex
+:= \dfrac{x_i - \mu_i}{s_i}
+```
+
+Where `μi `is the average of all the values for feature `(i)` and `si `is the range of values (max - min), or `si `is the standard deviation.
 
 
 ### Resources

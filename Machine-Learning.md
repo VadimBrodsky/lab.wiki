@@ -288,11 +288,11 @@ h_\theta(x) = \theta_0 + \theta_1 x_1
 
 Create additional features based on x1, to get the Quadratic function:
 
+![](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta(x)%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1%20x_1%20%2B%20%5Ctheta_2%20x_1%5E2)
+
 ```tex
 h_\theta(x) = \theta_0 + \theta_1 x_1 + \theta_2 x_1^2
 ```
-
-![](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta(x)%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1%20x_1%20%2B%20%5Ctheta_2%20x_1%5E2)
 
 Cubic function
 
@@ -304,14 +304,38 @@ h_\theta(x) = \theta_0 + \theta_1 x_1 + \theta_2 x_1^2 + \theta_3 x_1^3
 
 Square root function
 
+![](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta(x)%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1%20x_1%20%2B%20%5Ctheta_2%20%5Csqrt%7Bx_1%7D)
+
 ```tex
 h_\theta(x) = \theta_0 + \theta_1 x_1 + \theta_2 \sqrt{x_1}
 ```
 
-![](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta(x)%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1%20x_1%20%2B%20%5Ctheta_2%20%5Csqrt%7Bx_1%7D)
-
 If you choose your features this way then feature scaling becomes very important. if `x1 ` has range `1 - 1000` then range of `x^21` becomes `1 - 1000000` and that of `x^31` becomes `1 - 1000000000`.
 
+
+#### Normal Equation
+Performing the minimization explicitly and without resorting to an iterative algorithm. In the "Normal Equation" method, will minimize `J` by explicitly taking its derivatives with respect to the `θj`’s, and setting them to zero. This allows us to find the optimum theta without iteration.
+
+The normal equation formula:
+
+![normal function](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta%20%3D%20(X%5ET%20X)%5E%7B-1%7DX%5ET%20y)
+
+```tex
+\theta = (X^T X)^{-1}X^T y
+```
+
+There is no need to do feature scaling with the normal equation.
+
+#### Pros and Cons
+
+| Gradient Descent           | Normal Equation                            |
+|----------------------------|--------------------------------------------|
+| Need to choose alpha       | No need to choose alpha                    |
+| Needs many iterations      | No need to iterate                         |
+| O (kn^2)                   | O (n^3), need to calculate inverse of X^TX |
+| Works well when n is large | Slow if n is very large                    |
+
+If we have a very large number of features, the normal equation will be slow. In practice, when n exceeds 10,000 it might be a good time to go from a normal solution to an iterative process.
 
 
 ### Resources

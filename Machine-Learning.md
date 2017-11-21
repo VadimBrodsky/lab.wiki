@@ -272,6 +272,45 @@ Where `μi `is the average of all the values for feature `(i)` and `si `is the r
 - If `α` is too large: ￼may not decrease on every iteration and thus may not converge.
 
 
+### Features and Polynomial Regression
+We can improve our features and the form of our hypothesis by combining multiple features into one. For example, we can combine `x1 `and `x2 `into a new feature `x3 ` by taking `x1⋅x2`.
+
+#### Polynomial Regression
+Our hypothesis function need not be linear (a straight line) if that does not fit the data well. We can change the behavior or curve of our hypothesis function by making it a quadratic, cubic or square root function (or any other form).
+
+Hypothesis function:
+
+![](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta(x)%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1%20x_1)
+
+```tex
+h_\theta(x) = \theta_0 + \theta_1 x_1
+```
+
+Create additional features based on x1, to get the Quadratic function:
+
+```tex
+h_\theta(x) = \theta_0 + \theta_1 x_1 + \theta_2 x_1^2
+```
+
+![](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta(x)%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1%20x_1%20%2B%20%5Ctheta_2%20x_1%5E2)
+
+Cubic function
+
+![](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta(x)%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1%20x_1%20%2B%20%5Ctheta_2%20x_1%5E2%20%2B%20%5Ctheta_3%20x_1%5E3)
+
+```tex
+h_\theta(x) = \theta_0 + \theta_1 x_1 + \theta_2 x_1^2 + \theta_3 x_1^3
+```
+
+Square root function
+
+```tex
+h_\theta(x) = \theta_0 + \theta_1 x_1 + \theta_2 \sqrt{x_1}
+```
+
+![](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta(x)%20%3D%20%5Ctheta_0%20%2B%20%5Ctheta_1%20x_1%20%2B%20%5Ctheta_2%20%5Csqrt%7Bx_1%7D)
+
+If you choose your features this way then feature scaling becomes very important. if `x1 ` has range `1 - 1000` then range of `x^21` becomes `1 - 1000000` and that of `x^31` becomes `1 - 1000000000`.
 
 
 

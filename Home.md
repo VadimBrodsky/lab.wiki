@@ -18,6 +18,7 @@
 - [JavaScript - You Don't Know JS](JavaScript---You-Don't-Know-JS)
 - [Machine Learning](Machine-Learning)
 - [MySQL](MySQL)
+- [Octave](Octave)
 - [Rails - Active Record](Rails-4-Active-Record)
 - [Rails 4](Rails-4)
 - [React](React)

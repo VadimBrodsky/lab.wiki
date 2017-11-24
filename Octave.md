@@ -1,7 +1,7 @@
 # Octave
 Like Matlab but free
 
-Basic arichmetic operations
+Basic arithmetic operations
 
 ```matlab
 >> 5+5
@@ -49,6 +49,10 @@ b = hello
 >> c = (3>=1);
 >> c
 c = 1
+>> who  % shows the variables in the current scope
+>> whos % shows the variables in the current scope with more details, sizes, bytes
+>> clear a  % clears the a variable
+>> clear    % without an argument clears all variables
 ```
 
 Printing output
@@ -150,6 +154,40 @@ Diagonal Matrix
    0   1   0   0
    0   0   1   0
    0   0   0   1
+
+>> A = [1 2; 3 4; 5 6]
+A =
+
+   1   2
+   3   4
+   5   6
+
+>> size(A)
+ans =
+
+   3   2
+
+>> size(A,1)
+ans =  3
+>> size(A,2)
+ans =  2
+>> v = [1 2 3 4]
+v =
+
+   1   2   3   4
+
+>> length(v)
+ans =  4
+>> length(A)  % size of the longest dimension
+ans =  3
+>> length([1;2;3;4;5])
+ans = 5
+>> s = v(1:2) % fist 2 elements of the vector
+s =
+
+   1
+   2
+
 ```
 
 Random numbers
@@ -179,4 +217,17 @@ Getting help
 help rand
 help hist
 help help
+```
+
+Moving around
+
+```matlab
+>> pwd
+ans = /scripts
+>> ls
+>> cd '/home/'
+>> load featureX.dat
+>> load('featureY.dat')
+>> save hello.mat variable;
+>> save hello.txt variable -ascii  % saves as a text file
 ```

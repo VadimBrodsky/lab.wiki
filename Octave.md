@@ -140,7 +140,7 @@ v = [1 2 3 4]
 
 length(v)    % ans =  4
 length(A)    % size of the longest dimension %  ans =  3
-length([1;2;3;4;5])                       %  ans = 5
+length([1;2;3;4;5])    %  ans = 5
 
 s = v(1:2) % fist 2 elements of the vector
 % s =

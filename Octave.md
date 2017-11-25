@@ -443,6 +443,100 @@ save hello.mat variable;
 save hello.txt variable -ascii  % saves as a text file
 ```
 
+Control flow
+
+```matlab
+v = zeros(10,1)  % create a vector of 10 zeroes
+
+for i=1:10,      % for loop
+> v(i) = 2^i;
+> end;
+
+indices = 1:10;  % using premade array
+for i=indices,
+> disp(i);
+> end;
+
+i = 1;
+while i <= 5,    % while loop
+> v(i) = 100;
+> i = i + 1;
+> end;
+
+i=1;
+while true,
+> v(i) = 999;
+> i = i+1;
+>  if i == 6,    % conditional
+>    break;      % breaking out of the loop
+>  end;
+> end;
+
+v(1) = 2;
+if v(1)==1,
+>   disp('The value is one');
+>  elseif v(1) == 2,
+>   disp('The value is two');
+>  else
+>   disp('The value is not one or two');
+> end;
+% The value is two
+```
+
+Functions
+
+```matlab
+% squareThisNumber.m in the search path
+% addpath('/home/octave')
+function y = squareThisNumber(x)
+
+y = x^2;
+```
+
+```matlab
+% squareAndCubeThisNumber.m
+% returning 2 values
+function [y1, y2] = squareAndCubeThisNumber(x)
+
+y1 = x^2;
+y2 = x^3;
+```
+
+```matlab
+fuction J = costFunctionJ(X, y, theta)
+
+% X is the "design matrix" containing our training examples
+% y is the class labels
+
+m = size(X,1);          % number of training examples
+predictions = X*theta;  % predictions of hypothesis on all m examples
+sqrErrors = (predictions-y).^2;  % squared errors
+
+J = 1/(2*m) * sum(sqErrors);
+```
+
+```matlab
+% usage of cost function
+X = [1 1; 1 2; 1 3]
+% X =
+%   1   1
+%   1   2
+%   1   3
+
+y = [1; 2; 3]
+% y =
+%   1
+%   2
+%   3
+
+theta = [0:1]
+% theta =
+%   0   1
+
+j = costFunctionJ(X, y, theta)
+```
+
+
 Plotting data
 
 ```matlab

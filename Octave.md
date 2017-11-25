@@ -243,6 +243,168 @@ size(C)
 %    5    6   15   16
 ```
 
+Matrix arithmetic
+
+```matlab
+A = [1 2; 3 4; 5 6]
+% A =
+%   1   2
+%   3   4
+%   5   6
+
+B = [11 12; 13 14; 15 16]
+% B =
+%   11   12
+%   13   14
+%   15   16
+
+C = [1 1; 2 2]
+% C =
+%   1   1
+%   2   2
+
+A*C     % matrix multiplication
+% ans =
+%    5    5
+%   11   11
+%   17   17
+
+A .* B  % element wise multiplication, A .^ B for squaring
+% ans =
+%   11   24
+%   39   56
+%   75   96
+
+% v = [1; 2; 3;]
+% v =
+%   1
+%   2
+%   3
+
+1 ./ v  % element wise reciprocal of a vector
+% ans =
+%   1.00000
+%   0.50000
+%   0.33333
+
+log(v)  % log of each element
+% ans =
+%   0.00000
+%   0.69315
+%   1.09861
+
+exp(v)  % exponential of each element
+% ans =
+%    2.7183
+%    7.3891
+%   20.0855
+
+abs(v)  % absolute value of each element
+% ans =
+%   1
+%   2
+%   3
+
+-v      % negation of each element
+% ans =
+%  -1
+%  -2
+%  -3
+
+v + ones(length(v),1)  % increment each value in the vector by one
+% ans =
+%   2
+%   3
+%   4
+
+v + 1  % same as above
+
+A'     % matrix transpose
+% ans =
+%   1   3   5
+%   2   4   6
+
+(A')'  % transpose of a transpose return back A
+
+a = [1 15 2 0.5]
+% a =
+%    1.00000   15.00000    2.00000    0.50000
+
+val = max(a)  %  val =  15
+[val, indx] = max(a)
+% val =  15
+% indx =  2
+
+max(A)  % column wise maximum
+% ans =
+%   5   6
+
+a < 3    % element wise comparison
+% ans =
+%  1  0  1  1
+
+% find(a < 3)  % which the index of the elements
+% ans =
+%   1   3   4
+
+A = magic(3)
+% A =
+%   8   1   6
+%   3   5   7
+%   4   9   2
+
+[r, c] = find(A >= 7)
+% r =
+%   1
+%   3
+%   2
+%
+% c =
+%   1
+%   2
+%   3
+
+A(2, 3) % ans =  7
+
+sum(a)  %  ans =  18.500  % sum(a, 1) by row  % sum(a, 2) by column
+prod(a) %  ans =  15
+
+floor(a)
+% ans =
+%    1   15    2    0
+
+ceil(a)
+% ans =
+%    1   15    2    1
+
+max(A, [], 1)  % per column maximum
+% ans =
+%   8   9   7
+
+max(A, [], 2)  % per row maxumum
+% ans =
+%   8
+%   7
+%   9
+
+max(max(A)) % ans =  9  % of the whole matrix
+
+sum(sum(A .* eye(9)))   % sum of the diagonal, using identity
+sum(sum(A .* flipud(eye(9))))  % sum of the other diagonal, using flipud
+
+pinv(A)     % inverse of the matrix A
+% ans =
+%   0.147222  -0.144444   0.063889
+%  -0.061111   0.022222   0.105556
+%  -0.019444   0.188889  -0.102778
+
+pinv(A) * A % inverse multiplied by inteself yield the identity matrix
+% ans =
+%   1.00000   0.00000  -0.00000
+%  -0.00000   1.00000   0.00000
+%   0.00000   0.00000   1.00000
+```
+
 Random numbers
 
 ```matlab

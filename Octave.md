@@ -536,7 +536,7 @@ theta = [0:1]
 j = costFunctionJ(X, y, theta)
 ```
 
-```
+```matlab
 function theta = gradientDescent(X, y, theta, alpha, num_iters)
 
 m = length(y);                         % number of training examples

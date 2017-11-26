@@ -539,12 +539,15 @@ j = costFunctionJ(X, y, theta)
 ```matlab
 function theta = gradientDescent(X, y, theta, alpha, num_iters)
 
-m = length(y);                         % number of training examples
-predictions = X * theta;               % hypothesis
-errors = predictions - y;              % hypothesis - y
-delta = (1 / m) * sum(errors .* X(2)); % col1 is 1's
+m = length(y);                              % number of training examples
 
-theta = theta - alpha * delta;
+for iter = 1:num_iters
+  predictions = X * theta;                  % hypothesis
+  errors = predictions - y;                 % hypothesis - y
+  delta = (1 / m) * sum(errors .* X(2));    % col1 is 1's
+
+  theta = theta - alpha * delta;
+end
 ```
 
 Vectorization

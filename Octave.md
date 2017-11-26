@@ -508,9 +508,9 @@ fuction J = costFunctionJ(X, y, theta)
 % X is the "design matrix" containing our training examples
 % y is the class labels
 
-m = size(X,1);          % number of training examples
-predictions = X*theta;  % predictions of hypothesis on all m examples
-sqrErrors = (predictions-y).^2;  % squared errors
+m = size(X,1);            % number of training examples
+predictions = X * theta;  % predictions of hypothesis on all m examples
+sqErrors = (predictions-y).^2;  % squared errors
 
 J = 1/(2*m) * sum(sqErrors);
 ```
@@ -536,6 +536,29 @@ theta = [0:1]
 j = costFunctionJ(X, y, theta)
 ```
 
+```
+function theta = gradientDescent(X, y, theta, alpha, num_iters)
+
+m = length(y);                         % number of training examples
+predictions = X * theta;               % hypothesis
+errors = predictions - y;              % hypothesis - y
+delta = (1 / m) * sum(errors .* X(2)); % col1 is 1's
+
+theta = theta - alpha * delta;
+```
+
+Vectorization
+
+```matlab
+% unvectorized implementation
+prediction = 0.0;
+for j = 1:n+1,
+  prediction = prediction + theta(j) * x(j)
+end;
+
+% vectorized implmentation
+prediction = theta' * x;
+```
 
 Plotting data
 

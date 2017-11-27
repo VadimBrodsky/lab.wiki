@@ -347,6 +347,38 @@ If X^TX is noninvertible, the common causes:
 Solutions to the above problems include deleting a feature that is linearly dependent with another or deleting one or more features when there are too many features.
 
 
+## Classification
+To attempt classification, one method is to use linear regression and map all predictions greater than 0.5 as a 1 and all less than 0.5 as a 0. However, this method doesn't work well because classification is not actually a linear function.
+
+- The classification problem is just like the regression problem, except that the values we now want to predict take on only a small number of discrete values
+- *Binary classification* problem in which y can take on only two values, 0 and 1.
+- Values `y ∈ {0,1}`. 0 is also called the negative class, and 1 the positive class,
+- Denoted by the symbols `-` and `+` Given `x^{(i)}`, the corresponding `y^{(i)}` called the label for the training example.
+
+### Classification Hypothesis Representation
+
+- Change the form for our hypotheses `hθ(x)` to satisfy `0 ≤ hθ(x) ≤ 1` 
+- Plug the hypothesis into the Logistic Function / Sigmoid Function
+
+![Hypothesis](http://chart.apis.google.com/chart?cht=tx&chl=h_%5Ctheta%20(x)%20%3D%20g%20(%20%5Ctheta%5ET%20x%20)%20)
+
+![Sigmoid Function](http://chart.apis.google.com/chart?cht=tx&chl=g(z)%20%3D%20%5Cfrac%7B1%7D%7B1%20%2B%20e%5E%7B-z%7D%7D)
+
+```tex
+\begin{align*}& h_\theta (x) = g ( \theta^T x ) \newline \newline& z = \theta^T x \newline& g(z) = \dfrac{1}{1 + e^{-z}}\end{align*}
+```
+- The function g(z), maps any real number to the (0, 1) interval, making it useful for transforming an arbitrary-valued function into a function better suited for classification.
+- `hθ(x)` gives us the probability that our output is 1.
+- `hθ(x) = 0.7` gives us a probability of 70% that our output is 1.
+- Probability that our prediction is 0 is just the complement of our probability that it is 1.
+
+![Classification Probability](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta(x)%20%3D%20P(y%3D1%20%7C%20x%20%3B%20%5Ctheta)%20%3D%201%20-%20P(y%3D0%20%7C%20x%20%3B%20%5Ctheta))
+
+```tex
+\begin{align*}& h_\theta(x) = P(y=1 | x ; \theta) = 1 - P(y=0 | x ; \theta) \newline& P(y = 0 | x;\theta) + P(y = 1 | x ; \theta) = 1\end{align*}
+```
+
+
 ### Resources
 
 - [Deep Learning](https://www.deeplearning.ai/)
@@ -357,3 +389,5 @@ Solutions to the above problems include deleting a feature that is linearly depe
 - [Octave Docker Image](https://hub.docker.com/r/compdatasci/octave-desktop/)
 - [Tex functions](https://khan.github.io/KaTeX/function-support.html#annotation)
 - [Tex Formula Editor](http://atomurl.net/math/)
+- [Octave Doumentation](http://www.gnu.org/software/octave/doc/interpreter/)
+- [Matlab Documentation](http://www.mathworks.com/help/matlab/index.html?refresh=true&s_tid=gn_loc_drop)

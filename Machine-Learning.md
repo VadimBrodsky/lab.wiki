@@ -378,6 +378,33 @@ To attempt classification, one method is to use linear regression and map all pr
 \begin{align*}& h_\theta(x) = P(y=1 | x ; \theta) = 1 - P(y=0 | x ; \theta) \newline& P(y = 0 | x;\theta) + P(y = 1 | x ; \theta) = 1\end{align*}
 ```
 
+## Decision Boundary
+In order to get our discrete 0 or 1 classification, we can translate the output of the hypothesis function as follows:
+
+![classification](http://chart.apis.google.com/chart?cht=tx&chl=%20h_%5Ctheta(x)%20%5Cgeq%200.5%20%5Crightarrow%20y%20%3D%201%20%5Chspace%7B30pt%7D%20h_%5Ctheta(x)%20%3C%200.5%20%5Crightarrow%20y%20%3D%200%20)
+
+```tex
+\begin{align*}& h_\theta(x) \geq 0.5 \rightarrow y = 1 \newline& h_\theta(x) < 0.5 \rightarrow y = 0 \newline\end{align*}
+```
+
+The *decision boundary* is the line that separates the area where y = 0 and where y = 1. It is created by our hypothesis function.
+
+![decision boundary](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta%5ET%20x%20%5Cgeq%200%20%5CRightarrow%20y%20%3D%201%20%20%5Chspace%7B30pt%7D%20%5Ctheta%5ET%20x%20%3C%200%20%5CRightarrow%20y%20%3D%200)
+
+```tex
+\begin{align*}& \theta^T x \geq 0 \Rightarrow y = 1 \newline& \theta^T x < 0 \Rightarrow y = 0 \newline\end{align*}
+```
+
+```matlab
+theta = [5; -1; 0]
+% y = 1 if 5 + (-1) * x(1) + 0 * x(2) >= 0
+% 5 - x(1) >= 0
+% -x(1) >= -5
+% x(1) <= 5
+```
+
+The boundary is a straight vertical line placed on the graph where `x(1) == 5`, and everything to the left of that denotes `y == 1`, while everything to the right denotes `y == 0`.
+
 
 ### Resources
 

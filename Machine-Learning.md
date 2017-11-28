@@ -406,6 +406,13 @@ theta = [5; -1; 0]
 The boundary is a straight vertical line placed on the graph where `x(1) == 5`, and everything to the left of that denotes `y == 1`, while everything to the right denotes `y == 0`.
 
 
+## Cost Function
+We cannot use the same cost function that we use for linear regression because the Logistic Function will cause the output to be wavy, causing many local optima. In other words, it will not be a convex function.
+
+```tex
+\begin{align*}& J(\theta) = \dfrac{1}{m} \sum_{i=1}^m \mathrm{Cost}(h_\theta(x^{(i)}),y^{(i)}) \newline & \mathrm{Cost}(h_\theta(x),y) = -\log(h_\theta(x)) \; & \text{if y = 1} \newline & \mathrm{Cost}(h_\theta(x),y) = -\log(1-h_\theta(x)) \; & \text{if y = 0}\end{align*}
+```
+
 ### Resources
 
 - [Deep Learning](https://www.deeplearning.ai/)

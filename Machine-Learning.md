@@ -409,8 +409,24 @@ The boundary is a straight vertical line placed on the graph where `x(1) == 5`, 
 ## Cost Function
 We cannot use the same cost function that we use for linear regression because the Logistic Function will cause the output to be wavy, causing many local optima. In other words, it will not be a convex function.
 
+![cost for classification](http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7D%26%20J(%5Ctheta)%20%3D%20%5Cdfrac%7B1%7D%7Bm%7D%20%5Csum_%7Bi%3D1%7D%5Em%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x%5E%7B(i)%7D)%2Cy%5E%7B(i)%7D)%20%5Cnewline%20%26%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%20-%5Clog(h_%5Ctheta(x))%20%5C%3B%20%26%20%5Ctext%7Bif%20y%20%3D%201%7D%20%5Cnewline%20%26%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%20-%5Clog(1-h_%5Ctheta(x))%20%5C%3B%20%26%20%5Ctext%7Bif%20y%20%3D%200%7D%5Cend%7Balign*%7D)
+
 ```tex
 \begin{align*}& J(\theta) = \dfrac{1}{m} \sum_{i=1}^m \mathrm{Cost}(h_\theta(x^{(i)}),y^{(i)}) \newline & \mathrm{Cost}(h_\theta(x),y) = -\log(h_\theta(x)) \; & \text{if y = 1} \newline & \mathrm{Cost}(h_\theta(x),y) = -\log(1-h_\theta(x)) \; & \text{if y = 0}\end{align*}
+```
+
+Which translates to:
+
+![cost of classification](http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7D%26%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%200%20%5Ctext%7B%20if%20%7D%20h_%5Ctheta(x)%20%3D%20y%20%5Cnewline%20%26%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%5Crightarrow%20%5Cinfty%20%5Ctext%7B%20if%20%7D%20y%20%3D%200%20%5C%3B%20%5Cmathrm%7Band%7D%20%5C%3B%20h_%5Ctheta(x)%20%5Crightarrow%201%20%5Cnewline%20%26%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%5Crightarrow%20%5Cinfty%20%5Ctext%7B%20if%20%7D%20y%20%3D%201%20%5C%3B%20%5Cmathrm%7Band%7D%20%5C%3B%20h_%5Ctheta(x)%20%5Crightarrow%200%20%5Cnewline%20%5Cend%7Balign*%7D)
+
+- If our correct answer 'y' is 0, then the cost function will be 0 if our hypothesis function also outputs 0.
+- If our hypothesis approaches 1, then the cost function will approach infinity.
+ 
+- If our correct answer 'y' is 1, then the cost function will be 0 if our hypothesis function outputs 1.
+- If our hypothesis approaches 0, then the cost function will approach infinity.
+
+```tex
+\begin{align*}& \mathrm{Cost}(h_\theta(x),y) = 0 \text{ if } h_\theta(x) = y \newline & \mathrm{Cost}(h_\theta(x),y) \rightarrow \infty \text{ if } y = 0 \; \mathrm{and} \; h_\theta(x) \rightarrow 1 \newline & \mathrm{Cost}(h_\theta(x),y) \rightarrow \infty \text{ if } y = 1 \; \mathrm{and} \; h_\theta(x) \rightarrow 0 \newline \end{align*}
 ```
 
 ### Resources

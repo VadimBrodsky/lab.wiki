@@ -598,3 +598,19 @@ A = magic(5)
 imagesc(A)
 imagesc(A), colorbar, colormap gray;
 ```
+
+Advanced optimization algorithm
+
+```matlab
+function [jVal, gradient] = costFunction(theta)
+
+jVal = (theta(1) - 5)^2 + (theta(2) - 5)^2; % code to compute J(theta)
+
+gradient(1) = 2 * (theta(1) - 5);           % derivative for theta_0
+gradient(2) = 2 * (theta(2) - 5);           % derivative for theta_1
+
+options = optimset('GradObj', 'on', 100);
+initialTheta = zeroes(2,1);
+% function minimization unconstrained
+[optTheta, functionVal, exitFlag] = fminunc(@costFunction, initialTheta, options);
+```

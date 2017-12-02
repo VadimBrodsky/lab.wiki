@@ -427,14 +427,99 @@ Which translates to:
 
 ![cost of classification](http://chart.apis.google.com/chart?cht=tx&chl=%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%5Crightarrow%20%5Cinfty%20%5Ctext%7B%20if%20%7D%20y%20%3D%201%20%5C%3B%20%5Cmathrm%7Band%7D%20%5C%3B%20h_%5Ctheta(x)%20%5Crightarrow%200)
 
-- If our correct answer 'y' is 0, then the cost function will be 0 if our hypothesis function also outputs 0.
+- If our correct answer `y` is 0, then the cost function will be 0 if our hypothesis function also outputs 0.
 - If our hypothesis approaches 1, then the cost function will approach infinity.
-- If our correct answer 'y' is 1, then the cost function will be 0 if our hypothesis function outputs 1.
+- If our correct answer `y` is 1, then the cost function will be 0 if our hypothesis function outputs 1.
 - If our hypothesis approaches 0, then the cost function will approach infinity.
 
 ```tex
 \begin{align*}& \mathrm{Cost}(h_\theta(x),y) = 0 \text{ if } h_\theta(x) = y \newline & \mathrm{Cost}(h_\theta(x),y) \rightarrow \infty \text{ if } y = 0 \; \mathrm{and} \; h_\theta(x) \rightarrow 1 \newline & \mathrm{Cost}(h_\theta(x),y) \rightarrow \infty \text{ if } y = 1 \; \mathrm{and} \; h_\theta(x) \rightarrow 0 \newline \end{align*}
 ```
+
+### Simplified Logistic Regression Cost Function and Gradient Descent
+
+Compress our cost function's two conditional cases into one case:
+
+![compressed cost function](http://chart.apis.google.com/chart?cht=tx&chl=%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%20-%20y%20%5C%3B%20%5Clog(h_%5Ctheta(x))%20-%20(1%20-%20y)%20%5Clog(1%20-%20h_%5Ctheta(x)))
+
+```tex
+\mathrm{Cost}(h_\theta(x),y) = - y \; \log(h_\theta(x)) - (1 - y) \log(1 - h_\theta(x))
+```
+
+When `y` is equal to 1, then the second term will be zero and will not affect the result. If `y` is equal to `0`, then the first term will be zero and will not affect the result.
+
+Entire cost function:
+
+![entire cost function](http://chart.apis.google.com/chart?cht=tx&chl=J(%5Ctheta)%20%3D%20-%20%5Cfrac%7B1%7D%7Bm%7D%20%5Cdisplaystyle%20%5Csum_%7Bi%3D1%7D%5Em%20%5By%5E%7B(i)%7D%5Clog%20(h_%5Ctheta%20(x%5E%7B(i)%7D))%20%2B%20(1%20-%20y%5E%7B(i)%7D)%5Clog%20(1%20-%20h_%5Ctheta(x%5E%7B(i)%7D))%5D)
+
+```tex
+J(\theta) = - \frac{1}{m} \displaystyle \sum_{i=1}^m [y^{(i)}\log (h_\theta (x^{(i)})) + (1 - y^{(i)})\log (1 - h_\theta(x^{(i)}))]
+```
+
+Vectorized implementation:
+
+![vectorized cost function](http://chart.apis.google.com/chart?cht=tx&chl=%5Cbegin%7Balign*%7D%20%26%20h%20%3D%20g(X%5Ctheta)%26%20J(%5Ctheta)%20%3D%20%5Cfrac%7B1%7D%7Bm%7D%20%5Ccdot%20%5Cleft(-y%5E%7BT%7D%5Clog(h)-(1-y)%5E%7BT%7D%5Clog(1-h)%5Cright)%20%5Cend%7Balign*%7D)
+
+```tex
+\begin{align*} & h = g(X\theta)\newline & J(\theta) = \frac{1}{m} \cdot \left(-y^{T}\log(h)-(1-y)^{T}\log(1-h)\right) \end{align*}
+```
+
+#### Gradient Descent
+This algorithm is identical to the one we used in linear regression. We still have to simultaneously update all values in theta.
+
+![gradient descent](http://chart.apis.google.com/chart?cht=tx&chl=%5Cbegin%7Balign*%7D%20%26%20Repeat%20%5C%3B%20%5Clbrace%20%26%20%5C%3B%20%5Ctheta_j%20%3A%3D%20%5Ctheta_j%20-%20%5Cfrac%7B%5Calpha%7D%7Bm%7D%20%5Csum_%7Bi%3D1%7D%5Em%20(h_%5Ctheta(x%5E%7B(i)%7D)%20-%20y%5E%7B(i)%7D)%20x_j%5E%7B(i)%7D%20%26%20%5Crbrace%20%5Cend%7Balign*%7D)
+
+```tex
+\begin{align*} & Repeat \; \lbrace \newline & \; \theta_j := \theta_j - \frac{\alpha}{m} \sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)}) x_j^{(i)} \newline & \rbrace \end{align*}
+```
+
+Vectorized implementation:
+
+![vectorized gradient descent](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta%20%3A%3D%20%5Ctheta%20-%20%5Cfrac%7B%5Calpha%7D%7Bm%7D%20X%5E%7BT%7D%20(g(X%20%5Ctheta%20)%20-%20%5Cvec%7By%7D))
+
+```tex
+\theta := \theta - \frac{\alpha}{m} X^{T} (g(X \theta ) - \vec{y})
+```
+
+### Advanced Optimization
+
+"Conjugate gradient", "BFGS", and "L-BFGS" are more sophisticated, faster ways to optimize `θ` that can be used instead of gradient descent.
+
+First need to provide a function that evaluates the J value of theta, and the gradient functions for a given input value theta
+
+A single function that returns both of these:
+
+```matlab
+function [jVal, gradient] = costFunction(theta)
+  jVal = [...code to compute J(theta)...];
+  gradient = [...code to compute derivative of J(theta)...];
+end
+```
+
+```matlab
+options = optimset('GradObj', 'on', 'MaxIter', 100);
+initialTheta = zeros(2,1);
+[optTheta, functionVal, exitFlag] = fminunc(@costFunction, initialTheta, options);
+```
+
+Then we can use octave's `fminunc()` optimization algorithm along with the `optimset()` function that creates an object containing the options we want to send to `fminunc()`.
+
+We give to the function `fminunc()` our cost function, our initial vector of theta values, and the "options" object that we created beforehand.
+
+### Multiclass Classification: One-vs-all
+Classification of data when we have more than two categories. Instead of `y = {0,1}` we will expand our definition so that `y = {0,1...n}`.
+
+![multiclass prediction](http://chart.apis.google.com/chart?cht=tx&chl=%5Cbegin%7Balign*%7D%26%20y%20%5Cin%20%5Clbrace0%2C%201%20...%20n%5Crbrace%20%26%20%20h_%5Ctheta%5E%7B(n)%7D(x)%20%3D%20P(y%20%3D%20n%20%7C%20x%20%3B%20%5Ctheta)%20%26%20%5Cmathrm%7Bprediction%7D%20%3D%20%5Cmax_i(%20h_%5Ctheta%20%5E%7B(i)%7D(x)%20)%5Cend%7Balign*%7D)
+
+```tex
+\begin{align*}& y \in \lbrace0, 1 ... n\rbrace \newline& h_\theta^{(0)}(x) = P(y = 0 | x ; \theta) \newline& h_\theta^{(1)}(x) = P(y = 1 | x ; \theta) \newline& \cdots \newline& h_\theta^{(n)}(x) = P(y = n | x ; \theta) \newline& \mathrm{prediction} = \max_i( h_\theta ^{(i)}(x) )\newline\end{align*}
+```
+
+Choosing one class and then lumping all the others into a single second class. We do this repeatedly, applying binary logistic regression to each case, and then use the hypothesis that returned the highest value as our prediction.
+
+- Train a logistic regression classifier `hθ(x)` for each class￼ to predict the probability that `￼y = i￼`.
+- To make a prediction on a new x, pick the class ￼that maximizes `hθ(x)`
+
 
 ### Resources
 

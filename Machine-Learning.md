@@ -419,9 +419,9 @@ Which translates to:
 
 ![cost of classification](http://chart.apis.google.com/chart?cht=tx&chl=%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%200%20%5Ctext%7B%20if%20%7D%20h_%5Ctheta(x)%20%3D%20y%20%5C%0A)
 
-![cost of classification](http://chart.apis.google.com/chart?cht=tx&chl=%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%200%20%5Ctext%7B%20if%20%7D%20h_%5Ctheta(x)%20%3D%20y%20%5C%0A)
+![cost of classification](http://chart.apis.google.com/chart?cht=tx&chl=%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%5Crightarrow%20%5Cinfty%20%5Ctext%7B%20if%20%7D%20y%20%3D%200%20%5C%3B%20%5Cmathrm%7Band%7D%20%5C%3B%20h_%5Ctheta(x)%20%5Crightarrow%201)
 
-![cost of classification](http://chart.apis.google.com/chart?cht=tx&chl=%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%200%20%5Ctext%7B%20if%20%7D%20h_%5Ctheta(x)%20%3D%20y%20%5C%0A)
+![cost of classification](http://chart.apis.google.com/chart?cht=tx&chl=%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%5Crightarrow%20%5Cinfty%20%5Ctext%7B%20if%20%7D%20y%20%3D%201%20%5C%3B%20%5Cmathrm%7Band%7D%20%5C%3B%20h_%5Ctheta(x)%20%5Crightarrow%200)
 
 - If our correct answer 'y' is 0, then the cost function will be 0 if our hypothesis function also outputs 0.
 - If our hypothesis approaches 1, then the cost function will approach infinity.

@@ -409,7 +409,11 @@ The boundary is a straight vertical line placed on the graph where `x(1) == 5`, 
 ## Cost Function
 We cannot use the same cost function that we use for linear regression because the Logistic Function will cause the output to be wavy, causing many local optima. In other words, it will not be a convex function.
 
-![cost for classification](http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7D%26%20J(%5Ctheta)%20%3D%20%5Cdfrac%7B1%7D%7Bm%7D%20%5Csum_%7Bi%3D1%7D%5Em%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x%5E%7B(i)%7D)%2Cy%5E%7B(i)%7D)%20%5Cnewline%20%26%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%20-%5Clog(h_%5Ctheta(x))%20%5C%3B%20%26%20%5Ctext%7Bif%20y%20%3D%201%7D%20%5Cnewline%20%26%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%20-%5Clog(1-h_%5Ctheta(x))%20%5C%3B%20%26%20%5Ctext%7Bif%20y%20%3D%200%7D%5Cend%7Balign*%7D)
+![cost for classification](http://chart.apis.google.com/chart?cht=tx&chl=%20J(%5Ctheta)%20%3D%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum_%7Bi%3D1%7D%5Em%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x%5E%7B(i)%7D)%2Cy%5E%7B(i)%7D))
+
+![cost for classification](http://chart.apis.google.com/chart?cht=tx&chl=%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%20-%5Clog(h_%5Ctheta(x))%20%5C%3B%20%26%20%5Ctext%7Bif%20y%20%3D%201%7D%0A)
+
+![cost for classification](http://chart.apis.google.com/chart?cht=tx&chl=%20%5Cmathrm%7BCost%7D(h_%5Ctheta(x)%2Cy)%20%3D%20-%5Clog(1-h_%5Ctheta(x))%20%5C%3B%20%26%20%5Ctext%7Bif%20y%20%3D%200%7D)
 
 ```tex
 \begin{align*}& J(\theta) = \dfrac{1}{m} \sum_{i=1}^m \mathrm{Cost}(h_\theta(x^{(i)}),y^{(i)}) \newline & \mathrm{Cost}(h_\theta(x),y) = -\log(h_\theta(x)) \; & \text{if y = 1} \newline & \mathrm{Cost}(h_\theta(x),y) = -\log(1-h_\theta(x)) \; & \text{if y = 0}\end{align*}

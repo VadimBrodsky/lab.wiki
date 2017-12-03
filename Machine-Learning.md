@@ -585,7 +585,7 @@ We can regularize this equation by adding a term to the end:
 ![regularized cost logistic regression function](http://chart.apis.google.com/chart?cht=tx&chl=J(%5Ctheta)%20%3D%20-%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum_%7Bi%3D1%7D%5Em%20%5Clarge%5B%20y%5E%7B(i)%7D%5C%20%5Clog%20(h_%5Ctheta%20(x%5E%7B(i)%7D))%20%2B%20(1%20-%20y%5E%7B(i)%7D)%5C%20%5Clog%20(1%20-%20h_%5Ctheta(x%5E%7B(i)%7D))%5Clarge%5D%20%2B%20%5Cfrac%7B%5Clambda%7D%7B2m%7D%5Csum_%7Bj%3D1%7D%5En%20%5Ctheta_j%5E2)
 
 
-```text
+```tex
 J(\theta) = - \frac{1}{m} \sum_{i=1}^m \large[ y^{(i)}\ \log (h_\theta (x^{(i)})) + (1 - y^{(i)})\ \log (1 - h_\theta(x^{(i)}))\large] + \frac{\lambda}{2m}\sum_{j=1}^n \theta_j^2
 ```
 

@@ -520,6 +520,87 @@ Choosing one class and then lumping all the others into a single second class. W
 - Train a logistic regression classifier `hθ(x)` for each class￼ to predict the probability that `￼y = i￼`.
 - To make a prediction on a new x, pick the class ￼that maximizes `hθ(x)`
 
+### Problem of Overfitting
+
+**Underfitting** - data clearly shows structure not captured by the model, underfitting, or high bias, is when the form of our hypothesis function h maps poorly to the trend of the data. It is usually caused by a function that is too simple or uses too few features.
+
+**Overfitting** - high variance, is caused by a hypothesis function that fits the available data but does not generalize well to predict new data. It is usually caused by a complicated function that creates a lot of unnecessary curves and angles unrelated to the data.
+
+This terminology is applied to both linear and logistic regression. There are two main options to address the issue of overfitting:
+
+1. Reduce the number of features:
+  - Manually select which features to keep.
+  - Use a model selection algorithm
+2. Regularization
+  - Keep all the features, but reduce the magnitude of parameters `θj`
+  - Regularization works well when we have a lot of slightly useful features.
+
+
+### Regularization
+If we have overfitting from our hypothesis function, we can reduce the weight that some of the terms in our function carry by increasing their cost.
+
+We could also regularize all of our theta parameters in a single summation as:
+
+![regularized cost function](http://chart.apis.google.com/chart?cht=tx&chl=min_%5Ctheta%5C%20%5Cfrac%7B1%7D%7B2m%7D%5C%20%20%5Csum_%7Bi%3D1%7D%5Em%20(h_%5Ctheta(x%5E%7B(i)%7D)%20-%20y%5E%7B(i)%7D)%5E2%20%2B%20%5Clambda%5C%20%5Csum_%7Bj%3D1%7D%5En%20%5Ctheta_j%5E2)
+
+```tex
+min_\theta\ \dfrac{1}{2m}\  \sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)})^2 + \lambda\ \sum_{j=1}^n \theta_j^2
+```
+
+The `λ`, or lambda, is the regularization parameter. It determines how much the costs of our theta parameters are inflated. With the extra summation, we can smooth the output of our hypothesis function to reduce overfitting. If lambda is chosen to be too large, it may smooth out the function too much and cause underfitting.
+
+
+### Regularized Linear Regression
+We can apply regularization to both linear regression and logistic regression.
+
+#### Gradient Descent
+
+![regularized linear gradient descent](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta_j%20%3A%3D%20%5Ctheta_j(1%20-%20%5Calpha%5Cfrac%7B%5Clambda%7D%7Bm%7D)%20-%20%5Calpha%5Cfrac%7B1%7D%7Bm%7D%5Csum_%7Bi%3D1%7D%5Em(h_%5Ctheta(x%5E%7B(i)%7D)%20-%20y%5E%7B(i)%7D)x_j%5E%7B(i)%7D)
+
+The first term in the above equation, `1−α(λ/m)` will always be less than 1. Intuitively you can see it as reducing the value of `θj` by some amount on every update.
+
+```tex
+\theta_j := \theta_j(1 - \alpha\frac{\lambda}{m}) - \alpha\frac{1}{m}\sum_{i=1}^m(h_\theta(x^{(i)}) - y^{(i)})x_j^{(i)}
+```
+
+#### Normal Equation
+Regularization using the alternate method of the non-iterative normal equation. To add in regularization, the equation is the same as our original, except that we add another term inside the parentheses:
+
+![regularized normal equation](http://chart.apis.google.com/chart?cht=tx&chl=%5Ctheta%20%3D%20(%20X%5ETX%20%2B%20%5Clambda%20%5Ccdot%20L%20%5Cright)%5E%7B-1%7D%20X%5ETy)
+
+Where L = `[0 0 0; 0 1 0; 0 0 1]`. `L` is a matrix with 0 at the top left and 1's down the diagonal, with 0's everywhere else. It should have dimension `(n+1)×(n+1)`. Intuitively, this is the identity matrix (though we are not including `x0`), multiplied with a single real number `λ`.
+
+```tex
+\begin{align*}& \theta = \left( X^TX + \lambda \cdot L \right)^{-1} X^Ty \newline& \text{where}\ \ L = \begin{bmatrix} 0 & & & & \newline & 1 & & & \newline & & 1 & & \newline & & & \ddots & \newline & & & & 1 \newline\end{bmatrix}\end{align*}
+```
+Recall that if `m < n`, then `X^TX` is non-invertible. However, when we add the term `λ⋅L`, then `X^TX + λ⋅L` becomes invertible.
+
+
+### Regularized Logistic Regression
+We can regularize logistic regression in a similar way that we regularize linear regression. As a result, we can avoid overfitting.
+
+### Cost Function
+We can regularize this equation by adding a term to the end:
+
+![regularized cost logistic regression function](http://chart.apis.google.com/chart?cht=tx&chl=J(%5Ctheta)%20%3D%20-%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum_%7Bi%3D1%7D%5Em%20%5Clarge%5B%20y%5E%7B(i)%7D%5C%20%5Clog%20(h_%5Ctheta%20(x%5E%7B(i)%7D))%20%2B%20(1%20-%20y%5E%7B(i)%7D)%5C%20%5Clog%20(1%20-%20h_%5Ctheta(x%5E%7B(i)%7D))%5Clarge%5D%20%2B%20%5Cfrac%7B%5Clambda%7D%7B2m%7D%5Csum_%7Bj%3D1%7D%5En%20%5Ctheta_j%5E2)
+
+
+```text
+J(\theta) = - \frac{1}{m} \sum_{i=1}^m \large[ y^{(i)}\ \log (h_\theta (x^{(i)})) + (1 - y^{(i)})\ \log (1 - h_\theta(x^{(i)}))\large] + \frac{\lambda}{2m}\sum_{j=1}^n \theta_j^2
+```
+
+The second sum, means to explicitly exclude the bias term, this sum explicitly skips `θ0`, by running from `1` to `n`, skipping `0`. Thus, when computing the equation we should continuously update the two following equations:
+
+![Regularized Gradient Descent](http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20%5Cbegin%7Balign*%7D%20%26%20%5Ctext%7BRepeat%7D%5C%20%5Clbrace%20%5Cnewline%20%26%20%5C%20%5C%20%5C%20%5C%20%5Ctheta_0%20%3A%3D%20%5Ctheta_0%20-%20%5Calpha%5C%20%5Cfrac%7B1%7D%7Bm%7D%5C%20%5Csum_%7Bi%3D1%7D%5Em%20(h_%5Ctheta(x%5E%7B(i)%7D)%20-%20y%5E%7B(i)%7D)x_0%5E%7B(i)%7D%20%5Cnewline%20%26%20%5C%20%5C%20%5C%20%5C%20%5Ctheta_j%20%3A%3D%20%5Ctheta_j%20-%20%5Calpha%5C%20%5Cleft%5B%20%5Cleft(%20%5Cfrac%7B1%7D%7Bm%7D%5C%20%5Csum_%7Bi%3D1%7D%5Em%20(h_%5Ctheta(x%5E%7B(i)%7D)%20-%20y%5E%7B(i)%7D)x_j%5E%7B(i)%7D%20%5Cright)%20%2B%20%5Cfrac%7B%5Clambda%7D%7Bm%7D%5Ctheta_j%20%5Cright%5D%20%26%20%5Crbrace%20%5Cend%7Balign*%7D)
+
+```tex
+\begin{align*} & \text{Repeat}\ \lbrace \newline & \ \ \ \ \theta_0 := \theta_0 - \alpha\ \frac{1}{m}\ \sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)})x_0^{(i)} \newline & \ \ \ \ \theta_j := \theta_j - \alpha\ \left[ \left( \frac{1}{m}\ \sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)})x_j^{(i)} \right) + \frac{\lambda}{m}\theta_j \right] &\ \ \ \ \ \ \ \ \ \ j \in \lbrace 1,2...n\rbrace\newline & \rbrace \end{align*}
+```
+
+
+
+
+
 
 ### Resources
 

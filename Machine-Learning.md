@@ -487,6 +487,12 @@ Vectorized implementation:
 
 First need to provide a function that evaluates the J value of theta, and the gradient functions for a given input value theta
 
+There is no need for alpha when using `fminunc`, therefore the gradient formula is simpler:
+
+```matlab
+grad = (1 / m) * X' * (hypothesis - y)
+```
+
 A single function that returns both of these:
 
 ```matlab

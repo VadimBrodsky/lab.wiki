@@ -720,6 +720,99 @@ h_\Theta(x) = a^{(j+1)} = g(z^{(j+1)})
 - Adding all these intermediate layers in neural networks allows us to more elegantly produce interesting and more complex non-linear hypotheses.
 
 
+## Neural Networks Cost Function
+
+- `L` = total number of layers in the network
+- `sl` = number of units (not counting bias unit) in layer `l`
+- `K` = number of output units/classes
+
+Denote `h_\Theta(x)_k` as being a hypothesis that results in the k'th output. Cost function for neural networks is going to be a generalization of the one we used for logistic regression.
+
+![cost function](http://latex.codecogs.com/png.latex?%5Cdpi%7B0%7D%20%5Cbg_white%20J(%5CTheta)%20%3D%20-%20%5Cfrac%7B1%7D%7Bm%7D%20%5Csum_%7Bi%3D1%7D%5Em%20%5Csum_%7Bk%3D1%7D%5EK%20%5Cleft%5By%5E%7B(i)%7D_k%20%5Clog%20((h_%5CTheta%20(x%5E%7B(i)%7D))_k)%20%2B%20(1%20-%20y%5E%7B(i)%7D_k)%5Clog%20(1%20-%20(h_%5CTheta(x%5E%7B(i)%7D))_k)%5Cright%5D%20%2B%20%5Cfrac%7B%5Clambda%7D%7B2m%7D%20%5Csum_%7Bl%3D1%7D%5E%7BL-1%7D%20%5Csum_%7Bi%3D1%7D%5E%7Bs_l%7D%20%5Csum_%7Bj%3D1%7D%5E%7Bs_%7Bl%2B1%7D%7D%20(%20%5CTheta_%7Bj%2Ci%7D%5E%7B(l)%7D)%5E2)
+
+```tex
+\begin{gather*} J(\Theta) = - \frac{1}{m} \sum_{i=1}^m \sum_{k=1}^K \left[y^{(i)}_k \log ((h_\Theta (x^{(i)}))_k) + (1 - y^{(i)}_k)\log (1 - (h_\Theta(x^{(i)}))_k)\right] + \frac{\lambda}{2m}\sum_{l=1}^{L-1} \sum_{i=1}^{s_l} \sum_{j=1}^{s_{l+1}} ( \Theta_{j,i}^{(l)})^2\end{gather*}
+```
+
+We have added a few nested summations to account for our multiple output nodes. In the first part of the equation, before the square brackets, we have an additional nested summation that loops through the number of output nodes.
+
+In the regularization part, after the square brackets, we must account for multiple theta matrices. The number of columns in our current theta matrix is equal to the number of nodes in our current layer (including the bias unit). The number of rows in our current theta matrix is equal to the number of nodes in the next layer (excluding the bias unit). As before with logistic regression, we square every term.
+
+- the double sum simply adds up the logistic regression costs calculated for each cell in the output layer
+- the triple sum simply adds up the squares of all the individual `Θ`s in the entire network.
+- the `i` in the triple sum does **not** refer to training example `i`
+
+
+## Backpropagation Algorithm
+
+"Backpropagation" is neural-network terminology for minimizing our cost function, just like what we were doing with gradient descent in logistic and linear regression. Our goal is to compute `\min_\Theta J(\Theta)`. That is, we want to minimize our cost function J using an optimal set of parameters in theta.
+
+To compute the partial derivative of `J(Θ)`:
+
+![partial derivative of j theta](http://chart.apis.google.com/chart?cht=tx&chl=%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20%5CTheta_%7Bi%2Cj%7D%5E%7B(l)%7D%7DJ(%5CTheta))
+
+```tex
+\dfrac{\partial}{\partial \Theta_{i,j}^{(l)}}J(\Theta)
+```
+
+Given training set `{(x1, y1) ... (xm, ym)}`
+
+- Set `\Delta^{(l)}_{i,j}` := 0 for all (l,i,j)
+- For training example t = 1 to m:
+
+1. Set `a^{(1)} := x^{(t)}`
+2. Perform forward propagation to compute `a^{(l)}` for l=2,3...,L
+3. Using `y^{(t)}` compute `\delta^{(L)} = a^{(L)} - y^{(t)}`
+
+Where `L` is our total number of layers and `a^{(L)}` is the vector of outputs of the activation units for the last layer. So our "error values" for the last layer are simply the differences of our actual results in the last layer and the correct outputs in y. To get the delta values of the layers before the last layer, we can use an equation that steps us back from right to left:
+
+4. Compute `\delta^{(L-1)}, \delta^{(L-2)},\dots,\delta^{(2)}`, using:
+
+![delta l](http://chart.apis.google.com/chart?cht=tx&chl=%5Cdelta%5E%7B(l)%7D%20%3D%20((%5CTheta%5E%7B(l)%7D)%5ET%20%5Cdelta%5E%7B(l%2B1)%7D)%5C%20.*%5C%20a%5E%7B(l)%7D%5C%20.*%5C%20(1%20-%20a%5E%7B(l)%7D))
+
+```tex
+\delta^{(l)} = ((\Theta^{(l)})^T \delta^{(l+1)})\ .*\ a^{(l)}\ .*\ (1 - a^{(l)})
+```
+
+The delta values of layer `l` are calculated by multiplying the delta values in the next layer with the theta matrix of layer `l`. We then element-wise multiply that with a function called `g'`, or g-prime, which is the derivative of the activation function `g` evaluated with the input values given by `z^{(l)}`
+
+The g-prime derivative terms can also be written out as:
+
+![g prime](http://chart.apis.google.com/chart?cht=tx&chl=g'(z%5E%7B(l)%7D)%20%3D%20a%5E%7B(l)%7D%5C%20.*%5C%20(1%20-%20a%5E%7B(l)%7D))
+
+```tex
+g'(z^{(l)}) = a^{(l)}\ .*\ (1 - a^{(l)})
+```
+
+1. `\Delta^{(l)}_{i,j} := \Delta^{(l)}_{i,j} + a_j^{(l)} \delta_i^{(l+1)}` or with vectorization, `\Delta^{(l)} := \Delta^{(l)} + \delta^{(l+1)}(a^{(l)})^T`.
+
+Update the new Delta matrix:
+
+![](http://chart.apis.google.com/chart?cht=tx&chl=D%5E%7B(l)%7D_%7Bi%2Cj%7D%20%3A%3D%20%5Cfrac%7B1%7D%7Bm%7D%5Cleft(%5CDelta%5E%7B(l)%7D_%7Bi%2Cj%7D%20%2B%20%5Clambda%5CTheta%5E%7B(l)%7D_%7Bi%2Cj%7D%5Cright)), if j != 0
+
+```tex
+D^{(l)}_{i,j} := \dfrac{1}{m}\left(\Delta^{(l)}_{i,j} + \lambda\Theta^{(l)}_{i,j}\right)
+```
+
+![](http://chart.apis.google.com/chart?cht=tx&chl=D%5E%7B(l)%7D_%7Bi%2Cj%7D%20%3A%3D%20%5Cfrac%7B1%7D%7Bm%7D%5CDelta%5E%7B(l)%7D_%7Bi%2Cj%7D), if j=0
+
+```tex
+D^{(l)}_{i,j} := \dfrac{1}{m}\Delta^{(l)}_{i,j}
+```
+
+The capital-delta matrix D is used as an "accumulator" to add up our values as we go along and eventually compute our partial derivative
+
+![derivative](http://chart.apis.google.com/chart?cht=tx&chl=%5Cfrac%20%5Cpartial%20%7B%5Cpartial%20%5CTheta_%7Bij%7D%5E%7B(l)%7D%7D%20J(%5CTheta)%20%3D%20D_%7Bij%7D%5E%7B(l)%7D)
+
+```tex
+\frac \partial {\partial \Theta_{ij}^{(l)}} J(\Theta) = D_{ij}^{(l)}
+```
+
+
+
+
+
+
 
 ### Resources
 

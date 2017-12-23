@@ -742,6 +742,8 @@ In the regularization part, after the square brackets, we must account for multi
 - the triple sum simply adds up the squares of all the individual `Θ`s in the entire network.
 - the `i` in the triple sum does **not** refer to training example `i`
 
+To minimize the cost function, we need to compute `J(\Theta)`, and the derivative.
+
 
 ## Backpropagation Algorithm
 
@@ -784,7 +786,21 @@ The g-prime derivative terms can also be written out as:
 g'(z^{(l)}) = a^{(l)}\ .*\ (1 - a^{(l)})
 ```
 
-1. `\Delta^{(l)}_{i,j} := \Delta^{(l)}_{i,j} + a_j^{(l)} \delta_i^{(l+1)}` or with vectorization, `\Delta^{(l)} := \Delta^{(l)} + \delta^{(l+1)}(a^{(l)})^T`.
+Combining individual deltas into Delta:
+
+![Delta](  http://chart.apis.google.com/chart?cht=tx&chl=%5CDelta%5E%7B(l)%7D_%7Bi%2Cj%7D%20%3A%3D%20%5CDelta%5E%7B(l)%7D_%7Bi%2Cj%7D%20%2B%20a_j%5E%7B(l)%7D%20%5Cdelta_i%5E%7B(l%2B1)%7D)
+
+```tex
+\Delta^{(l)}_{i,j} := \Delta^{(l)}_{i,j} + a_j^{(l)} \delta_i^{(l+1)}
+```
+
+or with vectorization:
+
+![Vectorized Delta](http://chart.apis.google.com/chart?cht=tx&chl=%5CDelta%5E%7B(l)%7D%20%3A%3D%20%5CDelta%5E%7B(l)%7D%20%2B%20%5Cdelta%5E%7B(l%2B1)%7D(a%5E%7B(l)%7D)%5ET)
+
+```tex
+\Delta^{(l)} := \Delta^{(l)} + \delta^{(l+1)}(a^{(l)})^T
+```
 
 Update the new Delta matrix:
 

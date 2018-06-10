@@ -22,3 +22,6 @@ The `import` declaration must follow the `package` declaration. Must import only
 
 ### Comments
 Comments begin with `//`, ignored by the compiler until the end of the line. By convention each package is described in a comment immediately preceding its package declaration, for a main package this comment is one or more complete sentences that describe the program as a whole
+
+### Variable Declaration
+A variable can be initialized as part of its declaration, if its not initialized it has an implicit zero value. Zero for numeric types, `""` for strings.
